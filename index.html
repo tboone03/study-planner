@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study planner</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f7f7;--card:#fff;--ink:#14272b;--mute:#54686c;--line:#d3dedf;--ac:#08727e;--soft:#e0eff0;--eim:#08727e;--law:#8a4b08;--def:#6a3fa0;--cloud:#2a5fa8;--rest:#54686c}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a1c;--card:#172527;--ink:#e4eeee;--mute:#9db1b4;--line:#2d4043;--ac:#58c3ce;--soft:#1c3a3e;--eim:#58c3ce;--law:#eeb072;--def:#c4a5f0;--cloud:#92bbf5;--rest:#9db1b4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:4px;padding:6px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+nav button,.pick{font:inherit;color:var(--ink);background:none;border:0;border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+nav button[aria-current=page],.pick[aria-pressed=true]{background:var(--soft);color:var(--ac);font-weight:600}
+[hidden]{display:none!important}.pick{display:block;width:100%;text-align:left;padding:8px 10px}
+iframe{display:block;width:100%;border:0;background:var(--bg)}video{width:100%;border-radius:8px;background:#000}
+#file{padding:14px 20px;background:var(--soft)}
+main{max-width:820px;margin:auto;padding:28px 20px 80px}
+h1{font-size:28px;line-height:1.2;margin:0 0 4px}h2{font-size:21px;margin:36px 0 10px}h3{font-size:17px;margin:0}
+p{margin:0 0 12px}.mute{color:var(--mute)}.small{font-size:15px}
+a{color:var(--ac)}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.exams{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}
+.exams>li{display:grid;grid-template-columns:96px 1fr;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.left{font-size:21px;font-weight:700;line-height:1.2}
+.eim{--c:var(--eim)}.law{--c:var(--law)}.def{--c:var(--def)}.cloud{--c:var(--cloud)}.rest{--c:var(--rest)}
+.left,.sub{color:var(--c)}.sub{font-weight:600;font-size:15px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--c)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:14px 0}
+.day{border-top:1px solid var(--line);padding:16px 0}.day.now{background:var(--soft);border-radius:12px;padding:16px;border:0}
+.dh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.task{display:grid;grid-template-columns:24px 1fr;gap:2px 12px;padding:10px 0}
+.task input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--ac)}
+.task label{cursor:pointer}.task .more{grid-column:2;font-size:15px}
+.task.done label .t{text-decoration:line-through;color:var(--mute)}
+.more a{display:inline-block;padding:4px 0;margin-right:14px}
+input[type=time]{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:44px}
+code{display:block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;margin:6px 0 12px;white-space:pre-wrap}
+@media(max-width:480px){main{padding:20px 14px 60px}.exams>li{grid-template-columns:78px 1fr}.panel{padding:16px}}
+@media(max-width:480px){nav{padding:4px}nav button{padding:6px 9px;font-size:15px}}
+@media print{nav{display:none}body{background:#fff}.panel,.day{break-inside:avoid}}
+</style></head><body><nav aria-label="Study tools"><button data-tab="planner">Planner</button><button data-tab="eim">EIM</button><button data-tab="law">IT &amp; Law</button><button data-tab="def">Defensive</button><button data-tab="videos">Videos</button></nav>
+<div id="file" role="alert" hidden><b>The tools cannot open from here.</b> Your browser may only read this one file. Start <b>Study planner</b> from your app menu, then <a id="move" href="http://localhost:8790/">continue there with your ticks</a>.</div>
+<main id="v-planner">
+<h1>Study planner</h1><p class="mute" id="date"></p>
+<p id="warn" role="alert" hidden>Your browser is not saving ticks for this page. They will be gone when you close it.</p>
+<ul class="exams" id="exams"></ul>
+<div id="today"></div><div id="late"></div>
+<h2>All days</h2><p class="mute small">One block in the morning, one in the afternoon. Evenings are for the gym.</p><div id="days"></div>
+</main>
+<main id="v-videos" hidden><h1>Defensive videos</h1><p class="mute" id="vname">Choose a video.</p><video id="player" controls preload="metadata" hidden></video><div id="vlist"></div></main>
+<div id="frames"></div>
+<script>
+const EIM=['EIM study tool','EIM/EIM study tool.html'];
+const L=(n,h)=>[n,'ITLAW/ITLAW-study-guide.html#'+h];
+const V='Defensive Cybersecurity/Exam/Videos/',v=(n,p)=>['Video '+n,V+p+'.mp4'],Q=['Question tool','Defensive Cybersecurity/Exam/tool/index.html'];
+const V11=v('1.1 (35 min)','1 GOVERN/1.1 Theory - Decisions before controls'),V12=v('1.2 (17 min)','1 GOVERN/1.2 Assignment 1 - GRC assessment for Duvel Moortgat in CISO Assistant'),
+V21=v('2.1 (32 min)','2 CRYPTO/2.1 Theory - The cryptography bridge'),V22=v('2.2 (21 min)','2 CRYPTO/2.2 Assignment 2 - Your own PKI with step-ca'),
+V31=v('3.1 (27 min)','3 IDENTIFY/3.1 Theory - Assets, attack surface and vulnerability management'),V32=v('3.2 (35 min)','3 IDENTIFY/3.2 Assignment 3 - Asset and Vulnerability Baseline'),
+V41=v('4.1 (34 min)','4 PROTECT/4.1 Theory - Identity, hardening, endpoint, network and third-party acces'),V42=v('4.2 (36 min)','4 PROTECT/4.2 Assignment 4 - Hardening and Endpoint Protection'),V43=v('4.3 (37 min)','4 PROTECT/4.3 Assignment 5 - Segmentation and Third-Party Access'),
+V51=v('5.1 (37 min)','5 DETECT/5.1 Theory - Logging, SIEM and detection engineering'),V52=v('5.2 (41 min)','5 DETECT/5.2 Assignment 6 - Detection for the Brewery'),
+V61=v('6.1 (45 min)','6 RESPOND/6.1 Theory - Handling the incident'),V62=v('6.2 (43 min)','6 RESPOND/6.2 Assignment 7 - Incident Response for the Brewery'),
+V71=v('7.1 (22 min)','7 RECOVER/7.1 Theory - Continuity, backup and measured recovery'),V72=v('7.2 (34 min)','7 RECOVER/7.2 Assignment 8 - Backup, Restore and Continuity');
+const SUB={eim:'EIM',law:'IT & Law',def:'Defensive',cloud:'Cloud & Operations',rest:'Free'};
+const EX=[
+{s:'eim',d:'2027-01-08',n:'Endpoint & Identity Management',w:'Fri 8 Jan, 13:00-15:20, room D310'},
+{s:'law',d:'2027-01-15',n:'IT & Law',w:'Fri 15 Jan, 13:00-15:20, room D060 (Hemisfeer)'},
+{s:'def',d:'2027-01-19',n:'Defensive Cybersecurity, oral',w:'Tue 19 Jan, room C203 on the timetable'},
+{s:'cloud',d:'2027-01-20',n:'Cloud & Operations, deadline',w:'Wed 20 Jan'}];
+// day: [date, [id, subject, text, links...]...]   ids must stay the same: ticks are saved under them
+const DAYS=[
+['2026-12-29',['e1','eim','Topics 1 and 2: trust and authentication, IAM basics, AAA and RADIUS',EIM],['e0','eim','Set the exam date to 8 January in the EIM tool, so it spaces your reviews',EIM]],
+['2026-12-30',['e2','eim','Topics 3 and 5: cryptography, authorization and access control',EIM],['l1','law','Deel 1: the employment contract. Pre-test, summary, flashcards',L('Deel 1','s1'),L('Flashcards','cards')]],
+['2026-12-31',['e3','eim','Topic 6a: OAuth 2.0 and OpenID Connect. Then stop early',EIM]],
+['2027-01-01',['r1','rest','Day off. Only the EIM cards that are due',EIM]],
+['2027-01-02',['e4','eim','Topics 6b and 7: zero trust and risk, identity management systems and Intune',EIM],['l2','law','Deel 2: clauses. Write out the non-compete case: your notes say it is certain, for 5 of the 20 points',L('Deel 2','s2'),L('Exam hints','tips')]],
+['2027-01-03',['e5','eim','Topics 8a and 8b: endpoint solutions, mobile and satellite security',EIM],['d1','def','GOVERN and assignment 1',V11,V12]],
+['2027-01-04',['e6','eim','Topics 4, 9 and 10: adversarial AI against EDR, IGA and Kerberos, EDR and XDR',EIM],['d2','def','CRYPTO and assignment 2',V21,V22]],
+['2027-01-05',['e7','eim','Go through labs 1-6, Blast-RADIUS and Wazuh. Explain each step yourself'],['c1','cloud','Run the "after" measurement: ./scripts/cost-report.py 7d']],
+['2027-01-06',['e8','eim','Open questions and your weakest topics',EIM],['c2','cloud','Work on the report, so little is left for the 20th']],
+['2027-01-07',['e9','eim','All exam-style questions and a mock exam',EIM],['e10','eim','Light review of the notes. Early night',EIM]],
+['2027-01-08',['e11','eim','Exam at 13:00. Evening free']],
+['2027-01-09',['l3','law','Deel 3: performing the contract. MCQs of Deel 1 and 2',L('Deel 3','s3'),L('MCQs','mcq')],['d3','def','IDENTIFY theory',V31]],
+['2027-01-10',['l4','law','Deel 4: ending the contract. Learn the notice periods',L('Deel 4','s4')],['d4','def','Assignment 3',V32]],
+['2027-01-11',['l5','law','Codex drills and GDPR. Cases 1, 2 and 3 on paper',L('Codex','codex'),L('GDPR','gdpr'),L('Cases','casus')],['d5','def','PROTECT theory',V41]],
+['2027-01-12',['l6','law','Cybersecurity, IP and IT contracts. Cases 4, 6 and 7',L('Cybersecurity','cyber'),L('IP','ip'),L('Cases','casus')],['d6','def','Assignment 4',V42]],
+['2027-01-13',['l7','law','Humanitarian law, cases 5 and 8, then mock exam 1',L('Humanitarian law','ihl'),L('Cases','casus'),L('Mock exam','mock')],['d7','def','Assignment 5',V43]],
+['2027-01-14',['l8','law','Missed flashcards, slide corrections, mock exam 2',L('Flashcards','cards'),L('Corrections','fixes'),L('Mock exam','mock')],['l9','law','Pack your codex, the notice period table and a calculator. Early night']],
+['2027-01-15',['l10','law','Exam at 13:00. Evening free']],
+['2027-01-16',['d8','def','DETECT and assignment 6',V51,V52],['d9','def','Start every lab and test your demos. Fix what does not run'],['d10','def','Questions on assignments 1-4',Q]],
+['2027-01-17',['d11','def','RESPOND and assignment 7',V61,V62],['d12','def','RECOVER and assignment 8',V71,V72],['d13','def','Questions on assignments 5-8',Q]],
+['2027-01-18',['d14','def','Answer the theory questions out loud',Q],['d15','def','Rehearse one demo per assignment. Early night']],
+['2027-01-19',['d16','def','Oral exam. Labs running and ready to show']],
+['2027-01-20',['c3','cloud','Final check of the repo and report, then hand in this morning']]];
+const TOOLS={eim:EIM[1],law:'ITLAW/ITLAW-study-guide.html',def:Q[1]};
+const VIDS=[V11,V12,V21,V22,V31,V32,V41,V42,V43,V51,V52,V61,V62,V71,V72];
+const KEY='study-planner-2027';let S={done:{},slot:''};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.done)S={...S,...x}}catch{}
+const $=q=>document.querySelector(q),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{$('#warn').hidden=false}};
+const iso=()=>{const d=new Date();return[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const gap=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+const nice=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const href=u=>{if(u.startsWith('http'))return u;const[p,h]=u.split('#');return p.split('/').map(encodeURIComponent).join('/')+(h?'#'+h:'')};
+const tabOf=u=>u.endsWith('.mp4')?'videos':Object.keys(TOOLS).find(k=>u.split('#')[0]===TOOLS[k]);
+const link=(n,u)=>`<a href="${esc(href(u))}" ${tabOf(u)?`data-open="${esc(u)}"`:'target="_blank" rel="noopener"'}>${esc(n)}</a>`;
+const task=([id,s,t,...ls],w)=>`<div class="task ${s} ${S.done[id]?'done':''}"><input type="checkbox" id="${w+id}" data-id="${id}" ${S.done[id]?'checked':''}><label for="${w+id}"><span class="sub">${esc(SUB[s])}</span><br><span class="t">${esc(t)}</span></label>${ls.length?`<div class="more">${ls.map(([n,u])=>link(n,u)).join('')}</div>`:''}</div>`;
+function render(){
+ const now=iso(),all=DAYS.flatMap(d=>d.slice(1));
+ $('#date').textContent=nice(now);
+ $('#exams').innerHTML=EX.map(e=>{const n=gap(now,e.d),ts=all.filter(t=>t[1]===e.s),k=ts.filter(t=>S.done[t[0]]).length;
+  return`<li class="${e.s}"><span class="left">${n>1?n+' days':n===1?'Tomorrow':n===0?'Today':'Done'}</span><div><h3>${esc(e.n)}</h3><span class="mute small">${esc(e.w)}</span>${e.s==='def'?`<div class="small"><label for="slot">Your time slot</label> <input type="time" id="slot" value="${esc(S.slot)}"></div>`:''}<div class="bar"><i style="width:${100*k/ts.length}%"></i></div><span class="mute small">${k} of ${ts.length} tasks done</span></div></li>`}).join('');
+ const t=DAYS.find(d=>d[0]===now);
+ $('#today').innerHTML='<h2>Today</h2><div class="panel">'+(t?t.slice(1).map(x=>task(x,'t-')).join(''):now<DAYS[0][0]?'<p>The plan starts on '+nice(DAYS[0][0])+'.</p>':'<p>The plan is finished. Well done!</p>')+'</div>';
+ const late=DAYS.filter(d=>d[0]<now).flatMap(d=>d.slice(1)).filter(x=>!S.done[x[0]]);
+ $('#late').innerHTML=late.length?'<h2>Still open from earlier days</h2><div class="panel">'+late.map(x=>task(x,'o-')).join('')+'</div>':'';
+ $('#days').innerHTML=DAYS.map(d=>`<section class="day ${d[0]===now?'now':''}"><div class="dh"><h3>${nice(d[0])}</h3>${d[0]===now?'<span class="sub">Today</span>':''}</div>${d.slice(1).map(x=>task(x,'d-')).join('')}</section>`).join('');
+}
+document.addEventListener('change',e=>{const i=e.target;
+ if(i.dataset.id){i.checked?S.done[i.dataset.id]=1:delete S.done[i.dataset.id]}else if(i.id==='slot'){S.slot=i.value;save();return}else return;
+ const f=i.id;save();render();document.getElementById(f)?.focus({preventScroll:true})});
+let shown=iso();setInterval(()=>{if(iso()!==shown){shown=iso();render()}},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso()!==shown){shown=iso();render()}});
+// ---- tabs: every tool stays loaded, so switching does not lose your place
+const LOCAL=location.protocol==='file:',pos={};let cur='planner';
+function show(tab,u){
+ if(LOCAL&&tab!=='planner'){$('#file').hidden=false;scrollTo(0,0);return}
+ pos[cur]=scrollY;cur=tab;
+ if(TOOLS[tab]){let f=$('#f-'+tab);
+  if(!f){f=document.createElement('iframe');f.id='f-'+tab;f.title=$(`[data-tab=${tab}]`).textContent;f.allow='microphone; autoplay';f.src=href(u||TOOLS[tab]);$('#frames').append(f)}
+  else if(u&&u.includes('#'))f.contentWindow.location.hash=u.split('#')[1]}
+ if(tab==='videos'&&u){const x=VIDS.find(z=>z[1]===u),p=$('#player');p.hidden=false;if(p.dataset.u!==u){p.dataset.u=u;p.src=href(u)}$('#vname').textContent=u.split('/').pop().slice(0,-4);
+  document.querySelectorAll('.pick').forEach(b=>b.setAttribute('aria-pressed',b.dataset.open===u))}
+ if(tab!=='videos')$('#player').pause();
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ document.querySelectorAll('main').forEach(m=>m.hidden=m.id!=='v-'+tab);
+ document.querySelectorAll('iframe').forEach(f=>f.hidden=f.id!=='f-'+tab);
+ size();scrollTo(0,u?0:pos[tab]||0);history.replaceState(null,'',tab==='planner'?location.pathname:'#'+tab)}
+const size=()=>document.querySelectorAll('iframe').forEach(f=>f.style.height=innerHeight-$('nav').offsetHeight+'px');
+addEventListener('resize',size);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]'),o=e.target.closest('[data-open]');
+ if(t)show(t.dataset.tab);else if(o&&!e.ctrlKey&&!e.metaKey){e.preventDefault();show(tabOf(o.dataset.open),o.dataset.open)}
+ else if(LOCAL&&e.target.closest('main a')){e.preventDefault();$('#file').hidden=false;scrollTo(0,0)}});
+$('#vlist').innerHTML=VIDS.map(([n,u])=>`<button class="pick" aria-pressed="false" data-open="${esc(u)}">${esc(u.split('/').pop().slice(0,-4))} <span class="mute">${esc(n.match(/\(.*\)/)[0])}</span></button>`).join('');
+// ticks made in the old, directly opened file travel along in the link
+if(LOCAL){$('#file').hidden=false;$('#move').addEventListener('click',()=>{$('#move').href='http://localhost:8790/#from='+encodeURIComponent(JSON.stringify(S))})}
+let start=location.hash.slice(1);
+if(start.startsWith('from=')){try{const o=JSON.parse(decodeURIComponent(start.slice(5)));for(const t of DAYS.flatMap(d=>d.slice(1)))if(o.done?.[t[0]])S.done[t[0]]=1;if(!S.slot&&/^\d\d:\d\d$/.test(o.slot))S.slot=o.slot}catch{}start=''}
+save();render();show($(`[data-tab="${CSS.escape(start)}"]`)?start:'planner');
+</script></body></html>

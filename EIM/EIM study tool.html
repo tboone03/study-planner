@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EIM study tool</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f7f7;--card:#fff;--ink:#14272b;--mute:#54686c;--line:#d3dedf;--ac:#08727e;--on:#fff;--soft:#e0eff0;--ok:#1c6b3a;--okb:#e2f3e7;--no:#a52a22;--nob:#fbe7e4}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a1c;--card:#172527;--ink:#e4eeee;--mute:#9db1b4;--line:#2d4043;--ac:#58c3ce;--on:#06252a;--soft:#1c3a3e;--ok:#86d9a0;--okb:#17351f;--no:#ff9d92;--nob:#431f1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--line);background:var(--card)}
+header div,main{max-width:820px;margin:auto;padding:14px 20px}
+header div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font-size:18px}
+main{padding-top:28px;padding-bottom:80px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px;text-wrap:balance}h2{font-size:21px;margin:36px 0 10px}h3{font-size:17px;margin:18px 0 4px}
+p{margin:0 0 12px}.mute{color:var(--mute)}.small{font-size:15px}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--ac)}button:disabled{cursor:default}
+button.main{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
+button.quiet{border-color:transparent;background:none;color:var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.topic{display:grid;grid-template-columns:34px 1fr auto;gap:4px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.topic .n{color:var(--ac);font-weight:700}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ac)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:16px 0}
+.q{font-size:21px;line-height:1.35;font-weight:600;margin:4px 0 18px}
+.opt{display:flex;gap:12px;width:100%;text-align:left;margin:8px 0;padding:11px 14px;align-items:baseline}
+.opt kbd{font:600 14px system-ui;color:var(--mute);min-width:1.2em}
+.opt[aria-pressed=true]{border-color:var(--ac);background:var(--soft)}
+.opt.ok,.line.ok{border-color:var(--ok);background:var(--okb)}.opt.no,.line.no{border-color:var(--no);background:var(--nob)}
+.mark{margin-left:auto;font-weight:600;font-size:15px;white-space:nowrap}.ok .mark{color:var(--ok)}.no .mark{color:var(--no)}
+.line{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
+.line .row{margin-top:8px;gap:6px}.line button{min-height:40px;padding:5px 12px}
+.line button[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.verdict{font-weight:700;font-size:19px}.verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
+.fb{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.check{display:flex;gap:12px;padding:8px 0;cursor:pointer}.check input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--ac)}
+textarea{width:100%;min-height:150px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);resize:vertical}
+.given{white-space:pre-wrap;border-left:3px solid var(--line);padding-left:12px}
+code{font:0.92em ui-monospace,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+li{margin:5px 0}ul{padding-left:22px;margin:4px 0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}td:last-child,th:last-child{text-align:right;white-space:nowrap}
+input[type=date]{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 10px}
+@media(max-width:560px){.opt{flex-wrap:wrap}.opt>span:nth-child(2){flex:1 1 70%}.opt .mark{margin-left:calc(1.2em + 12px)}body{font-size:16px}header b{width:100%}.panel{padding:16px}.topic{grid-template-columns:28px 1fr}.topic .row{grid-column:2}}
+</style></head><body>
+<header><div><b>EIM study tool</b><button class="quiet" data-go="home">Home</button><button class="quiet" data-go="notes">Notes</button></div></header>
+<main id="app"></main>
+<script>
+const TOPICS=[
+{id:'trust',n:'1',title:'Trust, identity and authentication',notes:[
+['Trust',['Trust is a firm belief in the reliability, truth or ability of someone or something. It is subjective and belongs to an interaction between individuals.','We judge trustworthiness on past experiences, experiences shared by others and trustworthy recommendations. To trust, we need assurance.','Trust is mutual (both ways) or unidirectional (one way). IAM facilitates mutual trust, for example between consumer and brand.','Organization trusts individual: risk assessment, security policy, need-to-know. User trusts machine: supplier reputation, testing, audit, certification.']],
+['Identity',['An identity only exists in a community: no community = no identity. One person has many identities.','A user is the digital representation of an identity on a particular platform. Registration creates the user.','A credential proves successful registration, so it provides proof of identity.']],
+['Authentication',['Factors: something you know (passphrase), have (smart card, token), are (fingerprint, iris, face).','Unilateral: A authenticates to B. Bilateral: both authenticate to each other.','Weak: the credential is exposed (transmitted), in whatever format. Examples: basic and form-based authentication.','Strong: the credential is never transmitted. Examples: challenge-response, short-lived credentials, digital signature.','A fresh challenge can be random, a sequence or time. TOTP = pre-shared key + time, computed on both sides and compared.']],
+['Scams and vulnerabilities',['Awareness helps a business prevent financial loss, protect sensitive information and keep customer trust. It guarantees nothing and does not replace security measures.','Top scams in the deck: phishing 45%, ransomware 20%, BEC 15%, account takeover 10%, fake invoices 5%.','Common vulnerabilities: unpatched software, weak passwords, social engineering, misconfigured systems, insider threats.']]]},
+{id:'aaa',n:'2',title:'IAM basics, AAA and RADIUS',notes:[
+['Why IAM',['Security, compliance (GDPR, HIPAA, SOX), operational efficiency and user experience.','Role = collection of permissions. Group = collection of users. IdP = manages identities and authenticates them. SSO = one login for many apps. Federation = sharing identity across organizations.']],
+['AAA',['Authentication: who are you? Authorization: what may you do? Accounting: what did you do?','Accounting runs during the session, not only after it. It supports auditing, billing and incident investigation.','MFA needs different factor types. Two passwords are still one factor.','Goal of MFA: prevent unauthorized access, even when one credential (such as a password) is compromised.','Centralized AAA: one user database, consistent policy, central revocation. Disabling an account blocks new logins; active sessions may need extra controls.']],
+['RADIUS',['The network access device (switch, access point, VPN gateway) is the RADIUS client, not your laptop.','UDP 1812 for authentication, 1813 for accounting.','Access-Request, then Access-Accept, Access-Reject or Access-Challenge (more evidence needed).']],
+['Passwords and sessions (labs 1 and 2)',['Passwords are stored as hashes; the login hashes what you typed and compares.','htpasswd: `-m` MD5 (also the default on modern Apache), `-B` bcrypt, `-s` SHA-1. Bcrypt is best: slow by design and salted.','Basic authentication sends base64(user:password). That is encoding, not encryption: anyone who sees plain HTTP traffic can read it.','A stolen session cookie (PHPSESSID) lets an attacker take over the session without the password: session hijacking.']],
+['Blast-RADIUS (lab, CVE-2024-3596)',['A man-in-the-middle turns an Access-Reject into an Access-Accept using an MD5 chosen-prefix collision, without knowing the shared secret.','Vulnerable: non-EAP methods (PAP, CHAP, MS-CHAP) over RADIUS/UDP.','Fix: require Message-Authenticator (HMAC-MD5) on every packet. Better: RadSec, RADIUS over TLS, TCP 2083. Also isolate AAA traffic and use high-entropy shared secrets.']]]},
+{id:'crypto',n:'3',title:'Cryptography',notes:[
+['Goals',['CIA: confidentiality, integrity, availability.','Cryptography goals: confidentiality, data integrity, entity authentication, data origin authentication, non-repudiation.']],
+['Keys',['Symmetric: the same shared key encrypts and decrypts. Block: 3DES, Blowfish, AES. Stream: RC4, Salsa20, A5/3.','Asymmetric: encrypt with the public key, decrypt with the private (secret) key. RSA, ElGamal, elliptic curve.','No key: hash functions such as MD5, SHA, Whirlpool.','The slide lists examples, not advice: MD5, RC4 and 3DES are no longer considered secure; use SHA-2 or SHA-3 and AES.']],
+['Kerckhoffs',['A cryptosystem should be secure even if everything about it, except the key, is public. Shannon: "the enemy knows the system".','The opposite is security through obscurity. Keys are cheap to replace; a leaked algorithm is not.']],
+['Data in transit',['TLS protects data in transit: it encrypts the connection, detects changes and lets you check the server through its certificate. It does not protect data stored on the server.','Stream cipher: encrypts bit by bit or byte by byte with a keystream (RC4). Block cipher: encrypts fixed-size blocks (AES, 128 bits).']],
+['Attacks and limits',['Get the key: steal or spy on it, or brute-force it using known content, statistical analysis or injected plaintext. Or brute-force the plaintext.','Encryption does not prevent interception or destruction in transit; it only stops attackers reading the data. Decryption does not assure integrity.']],
+['PKI and HSM',['A CA guarantees that a public key belongs to an identity by signing that relation with the CA\'s private key.','Relying parties need an authentic copy of the CA\'s public key. Distributing it is the challenge.','An HSM is tamper-resistant hardware that stores and manages keys in one place.']]]},
+{id:'adv',n:'4',title:'Presentation: adversarial AI against EDR',notes:[
+['Attack',['Three ways to fool EDR: LLM code mutation, adversarial machine learning, prompt injection.','Mutation loop: harmless-looking stub lands, calls a public AI service, gets fresh code, runs it in memory, repeats.','Adversarial ML makes small changes so the detector score drops below the block threshold while the malware still works.']],
+['Cases',['BlackMamba (HYAS Labs, 2023, demo), LAMEHUG (APT28, 2025, first state actor), PromptLock (ESET, 2025, university prototype), PROMPTFLUX (Google, 2025, asks Gemini to rewrite it hourly). FRUITSHELL uses hidden prompts against AI analysts.']],
+['Defense',['Adversarial training, defense in depth, zero trust principles.','Behavioral telemetry (during execution), network monitoring (block external server communication), threat hunting (human pattern recognition).']]]},
+{id:'authz',n:'5',title:'Authorization and access control',notes:[
+['TACACS+ vs RADIUS',['TACACS+: TCP 49, encrypts the entire packet payload, separates the AAA functions, command-level authorization. Use it for network device administration.','RADIUS: UDP 1812/1813, encrypts only the password, combines authentication and authorization. Use it for Wi-Fi, VPN and many remote users.','Many enterprises run both.']],
+['RBAC and least privilege',['Define privileges by job function, not per person.','Least privilege: only what the role needs. It limits breach impact, reduces insider risk and helps compliance (HIPAA, PCI-DSS, SOC 2).','Google Cloud (lab 3): a role is a set of permissions; a policy binds who gets which role on which resource.']],
+['MFA attacks',['MFA fatigue: repeated prompts. Token theft: stolen cookies or tokens. SIM swapping: phone number moved to the attacker. Man-in-the-middle: Evilginx captures codes in real time. Social engineering: posing as IT staff.']],
+['Good practice',['Centralize authorization logic, ask for permissions just-in-time, use delegated permissions for users and app permissions for services.','Lifecycle: provisioning, updating, deprovisioning. Audit continuously, review quarterly.']]]},
+{id:'oauth',n:'6a',title:'OAuth 2.0 and OpenID Connect',notes:[
+['Roles',['Resource owner: the user. Client: the app requesting access. Authorization server: issues tokens after login and consent. Resource server: hosts the data and validates tokens.','In the labs: Google = authorization server / identity provider, Postman = client, browser = user agent.']],
+['Delegation',['The user (resource owner) delegates limited access to protected resources to an application (client), without sharing the password.','Token vs password: a token is limited in scope and time and can be revoked separately. A password gives full access until it is changed.']],
+['Authorizing APIs and protecting JWTs',['API: the client gets an access token from the authorization server and sends it with each request over HTTPS. The API validates the token and checks the scopes. No user involved: client credentials grant.','JWT = JSON Web Token: header, payload (claims), signature. The payload is encoded, not encrypted, so put no secrets in it.','Protect a JWT: sign it and verify the signature, send it over TLS only, give it a short expiry, check issuer and audience, store it safely.']],
+['Grant types',['Authorization code: web and mobile apps with a user. Client credentials: server-to-server, no user. Device code: TVs and IoT without a browser. Refresh token: new access token without logging in again.']],
+['Code flow',['Authorization request, user consent (code returned), token exchange, resource access.']],
+['Security',['Scopes limit what an app can do: transparency and least privilege.','PKCE protects public clients against authorization code interception. Always use HTTPS for bearer tokens. Mutual TLS and DPoP bind tokens to a client. OAuth 2.1 drops insecure legacy flows.']],
+['OIDC',['OAuth 2.0 = authorization ("what can this app do?"). OpenID Connect adds authentication on top ("who is this user?").','The id_token is a self-contained, signed JWT. Claims: `iss` issuer, `sub` user, `iat` issued at, `exp` expiry.','Settings are published at `/.well-known/openid-configuration`.','401 = not authenticated or invalid credentials. 403 = authenticated, but insufficient permission or scope.']]]},
+{id:'zt',n:'6b',title:'Zero trust, secure design and risk',notes:[
+['Zero trust',['Principles: verify explicitly, least privilege access (just-in-time, just-enough), assume breach, context-aware policies.','Building blocks: IAM, microsegmentation, policy engine, continuous monitoring.','Not a product but a journey. Start with asset and identity discovery. Guidance: NIST, CISA.','Challenges: legacy systems, user experience, organizational alignment, continuous optimization.']],
+['Security by design',['Design software to be secure from the ground up. DevSecOps: integrate throughout the lifecycle, break down silos, automate, be proactive.','Most bugs are introduced early, but found late, when repair costs most: $25 during coding, $16,000 after release.','OWASP SAMM: governance, design, implementation, verification, operations.']],
+['Risk',['Risk = likelihood x impact.','Likelihood: threat agent factors (skill, motive, opportunity, size) and vulnerability factors (ease of discovery, ease of exploit, awareness, intrusion detection).','Technical impact: loss of confidentiality, integrity, availability, accountability.','Severity matrix: high x high = critical, high x medium = high, high x low or medium x medium = medium, medium x low = low, low x low = note.','CVE names a vulnerability (custodian: MITRE); CVSS scores it. APT: persistent, multi-stage, often state-sponsored, for example Stuxnet.']]]},
+{id:'ims',n:'7',title:'Identity management systems and Intune',notes:[
+['Four pillars',['Administration, authentication, authorization, audit. Mission: the right people, the right access, the right time.']],
+['Terms',['Proofing establishes identity; authentication verifies it; authorization permits actions; accounting records activity.','SSO consolidates logins; federation crosses trust boundaries with identity providers, relying parties, SAML and OIDC.','RBAC uses static roles; ABAC uses real-time context.']],
+['Lifecycle',['Joiner: provision from the HR feed. Mover: remove old entitlements to prevent privilege creep. Leaver: revoke at the IdP, local accounts, tokens and devices immediately.','Service accounts: no hardcoded secrets, tight scope, monitor token issuance.']],
+['Protect the management plane',['Harden (scoped admin roles, phishing-resistant MFA), roll out (pilot in report-only mode, then expand with rollback), respond (isolate devices, revoke sessions).']],
+['Defender + Intune',['Defender for Endpoint detects the threat and shares device risk. Intune marks the device non-compliant and pushes remediation. Conditional Access blocks access until the device is healthy.','User claims: FIDO2 keys. Device claims: TPM certificates. Device posture does not replace user authentication.','Lab 6: enroll through Settings > Accounts > Access work or school. Assign an app as Required to install it automatically.']]]},
+{id:'epp',n:'8a',title:'Endpoint solutions and access control models',notes:[
+['Solutions',['EPP: first line of defense, prevention (antivirus, firewall, device control, DLP).','EDR: continuous monitoring and behavioral analysis; finds what got past prevention, such as fileless malware.','XDR: correlates endpoints, network, cloud and applications.','Encryption protects lost devices. NAC checks device and user before network access. MDM manages and wipes phones. Sandboxing runs suspicious files in isolation.']],
+['Access control models',['File system ACLs define which users or groups can read, write or execute files and directories. Network ACLs filter traffic between subnets; database ACLs cover select, insert, update and delete.','DAC: the resource owner decides (`chmod`). Weakness: malware inherits the user\'s permissions.','MAC: system-wide policy and classification labels; users cannot override it.','Role-based: by job function. Rule-based: if-then rules in sequence until the first match (firewall).','ABAC: user, resource and environment attributes. Flexible but complex.','Capability-based: an unforgeable token that can be delegated. ACLs hang on the resource; capabilities on the user.','Hybrid: RBAC + MAC (defense), RBAC + ABAC (dynamic enterprises).']]]},
+{id:'mobile',n:'8b',title:'Mobile and satellite network security',notes:[
+['Terms',['Cellular networks: 2G, 3G, 4G, 5G. NTN = non-terrestrial network: wireless communication through satellites (the space link).','Core signaling: SS7 (2G/3G), Diameter (4G), HTTP/2 service-based architecture (5G).']],
+['4G',['IMSI sent in cleartext at initial attach, so IMSI-catchers can track devices. Rogue base stations force a downgrade to 2G/3G. SS7 and Diameter lack native mutual authentication.']],
+['5G',['SUPI is encrypted into SUCI with the home network\'s public key. Service-based architecture: HTTP/2 and TLS-authenticated REST APIs replace Diameter.','New risks: larger API surface, Kubernetes and virtual network functions, optional SEPP and mTLS that must be enforced.','Slices share hardware: side channels and hypervisor leaks. A stolen orchestration credential controls all slices.']],
+['Satellite',['The main risks are ground stations and management, not only the space link. TT&C hijack can redirect payloads or shut down transponders.']],
+['Defense',['Treat the carrier as an untrusted public bearer: strong endpoint identity and end-to-end encryption (TLS 1.3, IPsec, mTLS).','Redundancy needs physically distinct infrastructure. Rain fade and uplink jamming: spread spectrum, LEO/GEO failover, hybrid cellular bonds.','Roadmap: inventory, prioritize and validate controls, exercise recovery.']]]},
+{id:'iga',n:'9',title:'Identity governance (IGA) and Kerberos',notes:[
+['IGA',['Governs who has access and why, across the whole lifecycle: joiner, mover, leaver, attestation.','Machine identities now outnumber human users; both need lifecycle management.','Separation of duties blocks dangerous combinations, such as creating a bill and approving its payment.','Birthright provisioning: baseline access on day one. Recertification: periodic check that access is still needed.','PBAC: dynamic policy-based access. Deck 9 contrasts it with "static" RBAC and ABAC, but decks 7 and 8 describe ABAC as real-time and context-aware. Just-in-time access keeps permissions short-lived.','Entra ID Governance + Intune: identity and device in one framework.']],
+['Kerberos',['Trusted third party: the Key Distribution Center (KDC). Passwords never cross the network. It uses symmetric cryptography and timestamps.','AS_REQ: user principal + timestamp encrypted with the user\'s password hash. AS_REP: TGT encrypted with the krbtgt key, plus a session key.','TGS_REQ: TGT + SPN + authenticator. TGS_REP: service ticket encrypted with the service account key. AP_REQ: ticket + authenticator to the server.','Kerberos authenticates; the target service authorizes.']],
+['Protecting Kerberos',['Kerberoasting: use long passwords or gMSA on SPNs. Keep clocks in sync with NTP (default tolerance 5 minutes). Replace RC4-HMAC with AES-256. Watch for pass-the-ticket.']]]},
+{id:'edr',n:'10',title:'Advanced endpoint security, EDR and XDR',notes:[
+['From antivirus to AEP',['Antivirus: signatures, so known threats only. AEP: AI, machine learning and behavior; finds unknown, fileless and zero-day threats.','The deck cites Verizon 2025: 70% of breaches target endpoints.']],
+['Identity, zero trust and XDR',['The perimeter is no longer the security boundary. Identity is foundational, but not the whole architecture.','User identity + device health go into a policy decision: permit or deny. Changes in context or risk trigger reassessment.','XDR brings signals together; coverage depends on which sources are integrated.','Incident: detect, link, investigate, contain.']],
+['Operations',['Blind spots: missing signals, overlooked access (service accounts, legacy apps), inconsistent data.','Too many alerts: prioritize with corroborating evidence. Slow action: name an owner and rehearse. Risky automation: require approval for disruptive steps.','Start small: map the scope, connect signals and owners, test playbooks.']],
+['Wazuh (workshop)',['Server + agents. TCP 1514 agent communication, TCP 1515 enrollment. FIM = file integrity monitoring, SCA = security configuration assessment.','Keep the agent at the same version as the manager or older. Alerts are leads, not proof.']]]}
+];
+// k: mc (a[0] correct) | multi (first c options correct) | order (a in order) | sort (b: bucket -> items) | open (m: key points) | card (m: answer)
+const ITEMS=[
+// exam-style: from the mock exam and earlier exam questions (x:1)
+{t:'trust',k:'mc',x:1,q:'Why is awareness of digital scams and fraud important for a business?',a:['It helps prevent financial loss, protect sensitive data and keep customer trust','It guarantees that the business will never experience any form of fraud','It only matters to large businesses with many customers','It eliminates the need for other cybersecurity measures'],e:'Awareness is a first step, not a guarantee, and it does not replace technical measures. Watch for absolute words such as "guarantees", "only" and "eliminates".',s:'Mock exam 1a; deck 1, slide 4'},
+{t:'trust',k:'open',x:1,q:'What is trust? Name the two types of trust.',m:['A firm belief in the reliability, truth or ability of someone or something','Mutual trust: both parties trust each other','Unidirectional trust: only one party trusts the other'],s:'Deck 1, slides 14 and 17'},
+{t:'aaa',k:'open',x:1,q:'What are the three components of the AAA model for network access (RADIUS), and what does each one do?',m:['Authentication: verifies who you are','Authorization: determines what you may do, by policy','Accounting: records what you did, such as session time and data used'],s:'Mock exam 1b; deck 2, slides 13-16'},
+{t:'aaa',k:'mc',x:1,q:'What is the goal of implementing a Multi-Factor Authentication (MFA) system? (choose one)',a:['All of the above','To prevent unauthorized access to sensitive data','To enhance user experience and reduce administrative burden','To improve network security by reducing the attack surface'],e:'"All of the above" is the answer in your own notes; there is no official answer key. The core goal is preventing unauthorized access when a credential is compromised. That MFA improves user experience is debatable, so ask your teacher if unsure.',s:'Mock exam 1g; your notes; deck 2, slide 20'},
+{t:'aaa',k:'open',x:1,q:'Which password hashing method in Apache Basic Authentication (htpasswd) is the most secure, and why?',m:['bcrypt (option -B)','It is slow by design, which makes brute force expensive','It is salted, so equal passwords give different hashes','MD5 and SHA-1 are fast, so easier to crack'],s:'Lab 1'},
+{t:'crypto',k:'mc',x:1,q:'RC4 is a stream cipher.',a:['True','False'],e:'RC4 encrypts byte by byte with a keystream. It is outdated and no longer considered secure.',s:'Mock exam 1c; deck 3, slide 19'},
+{t:'crypto',k:'mc',x:1,q:'Why is it essential to use TLS when you access sensitive information online?',a:['To secure the data in transit','To secure the data stored on the server','To make the website load faster','To check that the user\'s password is strong'],e:'TLS encrypts the connection between client and server. Data at rest needs other protection, such as disk or database encryption.',s:'Earlier exam question (answer from your notes)'},
+{t:'crypto',k:'open',x:1,q:'What is the difference between stream and block ciphers? Is RC4 a block cipher? Is AES a stream cipher?',m:['Stream cipher: encrypts bit by bit or byte by byte with a keystream','Block cipher: encrypts fixed-size blocks','RC4: no, it is a stream cipher','AES: no, it is a block cipher (128-bit blocks)'],s:'Mock exam 1f; deck 3, slide 19 (block size: general knowledge)'},
+{t:'oauth',k:'open',x:1,q:'A server offers endpoints to read data through APIs. How could these APIs be authorized?',m:['With OAuth 2.0 access tokens','The client gets the token from an authorization server','The token goes with each API request, over HTTPS','The API validates the token (signature, expiry) before giving access','Scopes limit what the client can do, for example read-only','Without a user (server-to-server): client credentials grant'],s:'Mock exam 1e; deck 6, slides 4-8 and 10'},
+{t:'oauth',k:'open',x:1,q:'What is a JWT? Name two security measures that help protect a JWT.',m:['JSON Web Token: a self-contained token with claims','Consists of header, payload and signature','One measure, for example: sign it and verify the signature (HMAC-SHA256 or RSA)','A second measure, for example: send it only over HTTPS/TLS, or give it a short expiry (exp)'],s:'Mock exam 1j; lab 5; deck 6, slide 8 (details: general knowledge)'},
+{t:'oauth',k:'open',x:1,q:'Why is sharing a token better than sharing a password?',m:['A token has a limited scope: only the permissions needed','A token is limited in time: it expires','A token can be revoked without changing the password','The application never sees the password'],s:'Earlier exam question; deck 6, slides 4-7 (revocation: general knowledge)'},
+{t:'oauth',k:'open',x:1,q:'OAuth 2.0 is about delegation. Who or what delegates what to whom?',m:['The user (resource owner) delegates','Limited access to protected resources, defined by scopes','To an application (the client)','Without sharing the password: the client receives an access token'],s:'Earlier exam question; deck 6, slides 4-7'},
+{t:'epp',k:'mc',x:1,q:'Which statement best describes how EDR differs from traditional prevention tools?',a:['It detects, investigates and helps neutralize threats that bypass initial defenses','It only blocks threats before they are able to enter a system','It is used only to back up the data on endpoints','It replaces the need for all other security controls'],e:'EDR assumes that something will get past prevention (EPP). It complements the other controls.',s:'Mock exam 1d; deck 8, slide 5'},
+{t:'epp',k:'open',x:1,q:'File system ACLs define which users or groups can do what with files and directories? Name three.',m:['Read','Write','Execute'],s:'Deck 8, slide 9'},
+{t:'epp',k:'mc',x:1,q:'What is the purpose of implementing file system ACLs? (choose one)',a:['To enforce policies for device and user authentication and authorization before granting network access','To provide real-time protection against emerging threats','To enable secure communication between endpoints and servers','To detect anomalies in traffic patterns and firewalls'],e:'This is the best of the four options and the answer in your notes; there is no official answer key. Strictly, the text describes network access control (NAC, slide 7). The real purpose of a file system ACL is to define who can read, write or execute specific files.',s:'Mock exam 1i; your notes; deck 8, slides 7 and 9'},
+{t:'mobile',k:'open',x:1,q:'Which cellular (core) network technologies can you name, and what does NTN stand for?',m:['4G and 5G (also the older 2G and 3G)','NTN = non-terrestrial network','NTN is the space link: communication through satellites'],s:'Mock exam 1h; deck 8, slides 21-26'},
+// 1 trust
+{t:'trust',k:'mc',q:'When is authentication "weak" according to the course?',a:['The credential is transmitted as part of the protocol','The password has fewer than 12 characters','Only one of the two parties is authenticated','The user has not enabled a second factor'],e:'Weak means the credential itself is exposed: it goes from A to B, in whatever format. Password length and MFA are separate matters.',s:'Deck 1, slide 33'},
+{t:'trust',k:'sort',q:'Weak or strong authentication?',b:{Weak:['Basic authentication','Form-based authentication'],Strong:['Challenge-response','Digital signature','Short-lived credentials']},e:'Strong authentication never transmits the long-term credential.',s:'Deck 1, slides 33-34'},
+{t:'trust',k:'sort',q:'Which authentication factor is it?',b:{Know:['Passphrase','Shared secret'],Have:['Smart card','Hardware token'],Are:['Iris scan','Fingerprint']},e:'The three factors: something you know, have, or are.',s:'Deck 1, slide 31'},
+{t:'trust',k:'mc',q:'What does a TOTP app combine to compute the passcode?',a:['A pre-shared key and the current time','The user password and a random salt','A server challenge and a fingerprint','A private key and the server name'],e:'Phone and server hold the same pre-shared key and each combine it with the time. The passcodes should match.',s:'Deck 1, slide 36'},
+{t:'trust',k:'mc',q:'What is a "user" in relation to an identity?',a:['The digital representation of an identity on a platform','The physical person who owns all the credentials','The proof that registration was successful','The community in which the identity exists'],e:'Registration turns an identity into a user. The proof of that registration is the credential.',s:'Deck 1, slides 28-29'},
+{t:'trust',k:'mc',q:'In bilateral authentication…',a:['A and B each prove who they are to the other','A proves who they are using two factors','A proves who they are to two servers','A and B both trust the same third party'],e:'Bilateral is about direction, not about the number of factors. Unilateral means that only A authenticates to B.',s:'Deck 1, slide 32'},
+{t:'trust',k:'multi',c:3,q:'On what do we base whether someone is trustworthy? Select all that apply.',a:['Past experiences','Experiences shared by others','Trustworthy recommendations','The length of their password','Their physical distance'],e:'These three sources give the assurance that trust needs.',s:'Deck 1, slide 15'},
+{t:'trust',k:'multi',c:3,q:'Which three properties can keep a one-time challenge fresh?',a:['Randomness','A sequence','Time','Encryption','Compression'],e:'A fresh challenge is new for every interaction: random, sequence or time based. This stops the replay of old responses.',s:'Deck 1, slide 35'},
+{t:'trust',k:'mc',q:'A scammer uses a hacked director\'s mailbox to request an urgent wire transfer. Which scam is this?',a:['Business email compromise','Tech support scam','Fake online marketplace','Investment scam'],e:'BEC abuses a compromised business email account, often to request urgent transfers or sensitive data.',s:'Deck 1, slide 5'},
+{t:'trust',k:'open',q:'Explain the relation between identity, community, user and credential.',m:['An identity can only exist within a community','Registration turns the identity into a user','The user is the digital representation of the identity','The credential proves successful registration, and therefore identity'],s:'Deck 1, slides 27-29'},
+{t:'trust',k:'card',q:'Mutual vs unidirectional trust',m:'Mutual: both parties trust each other. Unidirectional: only one party trusts the other.',s:'Deck 1, slide 17'},
+{t:'trust',k:'card',q:'Five common vulnerabilities from the introduction',m:'Unpatched software, weak passwords, social engineering, misconfigured systems, insider threats.',s:'Deck 1, slide 10'},
+// 2 aaa
+{t:'aaa',k:'mc',q:'You connect your laptop to a company Wi-Fi access point that uses RADIUS. What is the RADIUS client?',a:['The access point','Your laptop','The user database','The DHCP server'],e:'The network access device asks the RADIUS server for a decision. Your laptop is only the user endpoint.',s:'Deck 2, slide 18'},
+{t:'aaa',k:'order',q:'Put the RADIUS login in order.',a:['User connects to a network access device','Device sends an Access-Request','Server checks credentials and policy','Server replies Accept, Reject or Challenge','Device enforces the decision'],e:'The server decides; the device enforces.',s:'Deck 2, slide 19'},
+{t:'aaa',k:'sort',q:'Which A of AAA?',b:{Authentication:['Checking a fingerprint','Verifying a one-time code'],Authorization:['Assigning a VLAN by policy','Refusing an admin command'],Accounting:['Recording session duration','Logging the data used']},e:'Who are you? What may you do? What did you do?',s:'Deck 2, slides 13-16'},
+{t:'aaa',k:'mc',q:'Which UDP ports does traditional RADIUS use for authentication and accounting?',a:['1812 and 1813','1514 and 1515','1645 and 2083','49 and 50'],e:'1812 authentication, 1813 accounting. TACACS+ uses TCP 49, RadSec TCP 2083 and Wazuh 1514/1515.',s:'Deck 2, slide 18'},
+{t:'aaa',k:'mc',q:'A login asks for a password and then a PIN. Why is this not MFA?',a:['Both belong to the same factor type','The PIN is shorter than the password','MFA always requires a biometric','Both are checked by the same server'],e:'Both are something you know. MFA combines different factor types.',s:'Deck 2, slide 14'},
+{t:'aaa',k:'mc',q:'What does an Access-Challenge mean?',a:['The server needs more evidence before it decides','The server refused the credentials','The client must prove it knows the server key','The accounting session has been interrupted'],e:'A challenge can trigger another request before the final accept or reject.',s:'Deck 2, slide 19'},
+{t:'aaa',k:'mc',q:'You disable a former employee\'s central account. What may still be a problem?',a:['Sessions that are already active','New logins on the Wi-Fi','New logins on the VPN','New logins on the switches'],e:'Disabling blocks new logins. Ending active sessions may require additional controls.',s:'Deck 2, slide 17'},
+{t:'aaa',k:'mc',q:'What is the difference between a role and a group?',a:['A role collects permissions; a group collects users','A role collects users; a group collects permissions','A role is for people; a group is for devices','A role is temporary; a group is permanent'],e:'Groups make it easy to give many users the same roles.',s:'Deck 2, slide 4'},
+{t:'aaa',k:'mc',q:'Why is it unsafe to use Basic authentication over HTTP?',a:['The password is only base64 encoded, so it is readable','The password is hashed with MD5, which can be cracked','The password is stored in a cookie by the browser','The password is encrypted with a key that is too short'],e:'Base64 is encoding, not encryption. Anyone who intercepts the traffic can decode the header. This holds whatever hash the server uses for storage.',s:'Lab 1'},
+{t:'aaa',k:'sort',q:'Which htpasswd option gives which hash?',b:{'-m':['MD5'],'-B':['bcrypt'],'-s':['SHA-1']},e:'Without an option, modern Apache versions also use MD5 (apr1). Bcrypt is the most secure of these: slow by design and salted.',s:'Lab 1'},
+{t:'aaa',k:'mc',q:'You import your lab partner\'s PHPSESSID cookie and see their session. What is this attack?',a:['Session hijacking','SQL injection','Password spraying','MFA fatigue'],e:'The cookie is the proof that the user logged in earlier. Whoever holds it takes over the session, without the password.',s:'Lab 2'},
+{t:'aaa',k:'mc',q:'What does Blast-RADIUS exploit?',a:['An MD5 chosen-prefix collision','An AES-CBC padding oracle','A SHA-1 length extension','A leaked RSA private key'],e:'The collision lets a man-in-the-middle forge an Access-Accept from an Access-Reject with a valid Response Authenticator.',s:'Blast-RADIUS lab'},
+{t:'aaa',k:'mc',q:'Which setting defends FreeRADIUS against Blast-RADIUS?',a:['Requiring the Message-Authenticator attribute','Moving accounting to another UDP port','Hashing the shared secret with SHA-256','Logging every request in debug mode'],e:'`require_message_authenticator = yes` forces an HMAC-MD5 over the packet, which an attacker cannot compute without the shared secret.',s:'Blast-RADIUS lab'},
+{t:'aaa',k:'open',q:'Explain how Blast-RADIUS works and name two defenses.',m:['A man-in-the-middle sits between the RADIUS client and server','It changes an Access-Reject into an Access-Accept','An MD5 chosen-prefix collision keeps the Response Authenticator valid, without the shared secret','Defense: require Message-Authenticator (HMAC-MD5)','Defense: RadSec, RADIUS over TLS (or an isolated management network)'],s:'Blast-RADIUS lab'},
+{t:'aaa',k:'card',q:'SSO vs federation',m:'SSO: one login gives access to multiple applications. Federation: identity information is shared across different systems or organizations.',s:'Deck 2, slide 4'},
+{t:'aaa',k:'card',q:'Four reasons why IAM is essential',m:'Security, compliance, operational efficiency, user experience.',s:'Deck 2, slide 3'},
+{t:'aaa',k:'card',q:'Should users change their password regularly?',m:'The best-practice slide says to enforce regular changes. The NIST, FTC and Microsoft pages linked in the same deck advise against forced periodic changes: change a password when there is evidence of compromise. Know both views.',s:'Deck 2, slides 6 and 20'},
+// 3 crypto
+{t:'crypto',k:'mc',x:1,q:'What does Kerckhoffs\'s principle say?',a:['A system must stay secure even if all but the key is public','A system is more secure when its algorithm stays secret','A key must be at least as long as the message','A key must be replaced after every message'],e:'Shannon put it as "the enemy knows the system". Relying on a secret design is security through obscurity.',s:'Kerckhoffs article; deck 3, slide 11'},
+{t:'crypto',k:'sort',q:'Which type of cryptographic primitive?',b:{'No key':['SHA','Whirlpool'],Symmetric:['AES','RC4','Blowfish'],Asymmetric:['RSA','ElGamal']},e:'Hash functions have no key. The slide also lists HMAC-SHA256 under public/private keys, but an HMAC uses a shared secret and is symmetric. The slide shows examples of each type, not advice: MD5, RC4 and 3DES are no longer considered secure; use SHA-2 or SHA-3 and AES.',s:'Deck 3, slide 19'},
+{t:'crypto',k:'sort',q:'Block or stream cipher?',b:{Block:['AES','3DES','Blowfish'],Stream:['RC4','Salsa20','A5/3']},e:'Block ciphers work on fixed-size blocks; stream ciphers combine data with a keystream. These are examples of the type, not advice: RC4 and 3DES are no longer considered secure, so use AES.',s:'Deck 3, slide 19'},
+{t:'crypto',k:'mc',q:'You send Bob a confidential message with asymmetric encryption. Which key do you encrypt with?',a:['Bob\'s public key','Bob\'s private key','Your own public key','Your own private key'],e:'Only Bob has the matching private key to decrypt it. You would use your own private key to sign.',s:'Deck 3, slide 8'},
+{t:'crypto',k:'mc',q:'What does encryption protect you against?',a:['Attackers reading intercepted data','Attackers intercepting the data','Attackers destroying data in transit','Attackers blocking the connection'],e:'The slide is explicit: encryption does not prevent interception or destruction, only reading.',s:'Deck 3, slide 14'},
+{t:'crypto',k:'mc',q:'What does a certificate authority sign?',a:['The relation between an identity and a public key','The relation between an identity and a private key','The password hash of the certificate owner','The session key between user and owner'],e:'The CA signs with its own private key. The owner\'s private key never goes to the CA.',s:'Deck 3, slide 16'},
+{t:'crypto',k:'order',q:'Put the certificate process in order.',a:['Owner generates a key pair','Owner sends the public key and evidence of ownership to the CA','CA checks the evidence','CA generates the certificate','Certificate is distributed','User checks the certificate'],e:'The owner makes the key pair and shares only the public key.',s:'Deck 3, slide 17'},
+{t:'crypto',k:'mc',q:'What do all relying parties need in order to trust certificates from a CA?',a:['An authentic copy of the CA\'s public key','A secure copy of the CA\'s private key','A shared secret with the certificate owner','A hardware security module of their own'],e:'Distributing that authentic copy is the challenge the slide mentions. In practice, browsers and operating systems ship with root certificates.',s:'Deck 3, slide 16'},
+{t:'crypto',k:'mc',q:'A customer denies having signed an order. Which cryptographic goal addresses this?',a:['Non-repudiation','Confidentiality','Availability','Entity authentication'],e:'Non-repudiation prevents someone denying previous commitments or actions.',s:'Deck 3, slide 10'},
+{t:'crypto',k:'multi',c:3,q:'Which are benefits of an HSM? Select all that apply.',a:['Tamper resistance','Keys stored in one place','Automated key lifecycle tasks','No more need for certificates','Protection against phishing'],e:'An HSM is dedicated hardware for keys. It does not replace PKI or user awareness.',s:'Deck 3, slide 18'},
+{t:'crypto',k:'open',q:'Compare symmetric and asymmetric cryptography.',m:['Symmetric: the same shared key encrypts and decrypts','Asymmetric: a public and a private key','Symmetric needs a safe way to share the key','Examples: AES (symmetric), RSA (asymmetric)','Extra: symmetric is faster, so the two are often combined'],s:'Deck 3, slides 7-8 and 19 (speed: general knowledge)'},
+{t:'crypto',k:'card',q:'Entity authentication vs data origin authentication',m:'Entity authentication confirms the identity of an entity (person, device, card). Data origin authentication confirms the source of information.',s:'Deck 3, slide 10'},
+{t:'crypto',k:'card',q:'How can an attacker get the decryption key?',m:'Steal or spy on it, or brute-force it: with known content, statistical analysis or by injecting known plaintext.',s:'Deck 3, slide 13'},
+// 4 adv
+{t:'adv',k:'order',q:'Put the AI mutation loop in order.',a:['Harmless-looking stub lands','Stub calls a public AI service','AI service returns fresh code','Code runs in memory'],e:'Then it repeats, so every cycle has a new fingerprint.',s:'Presentation, slide 3'},
+{t:'adv',k:'sort',q:'Which technique against EDR is it?',b:{'Code mutation':['Every copy looks different'],'Adversarial ML':['Score drops below the block threshold'],'Prompt injection':['Hidden text tells the AI analyst that the file is safe']},e:'Mutation defeats signatures, adversarial ML the scoring model, and prompt injection the LLM that triages alerts.',s:'Presentation, slide 2'},
+{t:'adv',k:'mc',q:'Which case was the first state actor to put an LLM inside its malware?',a:['LAMEHUG','BlackMamba','PromptLock','PROMPTFLUX'],e:'LAMEHUG was used by APT28 against Ukraine. BlackMamba was a lab demo, PromptLock a university prototype and PROMPTFLUX still experimental.',s:'Presentation, slide 5'},
+{t:'adv',k:'mc',q:'Why does behavioral telemetry still work against mutating malware?',a:['The code changes, but what it does stays recognizable','The code changes, but its file hash stays the same','The AI service refuses to generate the code twice','The malware must always write itself to disk'],e:'Detection happens during execution and focuses on intention rather than on code.',s:'Presentation, slides 7 and 9'},
+{t:'adv',k:'open',q:'How do you defend endpoints when an AI-based EDR can be fooled?',m:['Do not rely 100% on machine learning: defense in depth','Adversarial training with self-generated samples','Behavioral telemetry during execution','Network monitoring, for example unexpected calls to AI services','Threat hunting by people'],s:'Presentation, slides 7-9'},
+// 5 authz
+{t:'authz',k:'sort',q:'TACACS+ or RADIUS?',b:{'TACACS+':['TCP 49','Encrypts the entire payload','Command-level authorization','Separates the AAA functions'],RADIUS:['UDP 1812/1813','Encrypts only the password','Typical for Wi-Fi and VPN']},e:'TACACS+ is for managing network devices, RADIUS for network access by many users.',s:'Deck 5, slides 6-7'},
+{t:'authz',k:'mc',q:'You want to control exactly which commands each administrator can run on your routers. What do you choose?',a:['TACACS+','RADIUS','OAuth 2.0','OpenID Connect'],e:'TACACS+ separates authorization and supports per-command restrictions. RADIUS has no command-level granularity.',s:'Deck 5, slide 7'},
+{t:'authz',k:'sort',q:'Which MFA attack is it?',b:{'MFA fatigue':['Endless push notifications until you accept'],'Token theft':['Session cookie copied after login'],'SIM swapping':['Carrier moves your number to the attacker'],'Man-in-the-middle':['Evilginx captures the code in real time']},e:'MFA helps a lot, but is not immune.',s:'Deck 5, slide 11'},
+{t:'authz',k:'mc',q:'What is the main security benefit of least privilege when an account is compromised?',a:['The damage stays limited to what that account could do','The attacker needs a second factor to continue','The account is blocked automatically','The attacker\'s actions are easier to log'],e:'Least privilege limits the breach impact. It does not prevent the compromise itself.',s:'Deck 5, slide 9; lab 3'},
+{t:'authz',k:'mc',q:'What is the best practice for RBAC?',a:['Define privileges by job function','Define privileges for each individual','Give everyone the same baseline role','Let users choose their own role'],e:'Per-person permissions do not scale.',s:'Deck 5, slide 8'},
+{t:'authz',k:'mc',q:'In Google Cloud IAM, what does a policy do?',a:['It binds who gets which role on which resource','It lists the permissions inside a role','It encrypts the credentials of a service account','It logs which actions a user performed'],e:'A role packages permissions. The policy links a principal to that role on a resource.',s:'Lab 3'},
+{t:'authz',k:'mc',q:'A nightly backup service calls an API without a user. Which permission type fits?',a:['App permission','Delegated permission','Owner permission','Guest permission'],e:'Delegated permissions are for apps acting for a user; app permissions are for services.',s:'Deck 5, slide 12'},
+{t:'authz',k:'order',q:'Put the user lifecycle in order.',a:['Provisioning','Updating','Deprovisioning'],e:'Create on hiring, adjust on role change, revoke immediately on departure.',s:'Deck 5, slide 14'},
+{t:'authz',k:'open',q:'Your company needs AAA for 40 network admins and 3,000 Wi-Fi users. Which protocol(s) do you recommend, and why?',m:['TACACS+ for device administration','Because of command-level authorization and full payload encryption','RADIUS for the Wi-Fi users','Because it is light, fast and broadly compatible','Running both is a common enterprise strategy'],s:'Deck 5, slide 7'},
+{t:'authz',k:'card',q:'Authentication vs authorization in one line each',m:'Authentication verifies who you are. Authorization determines what you may do after that.',s:'Deck 5, slide 4'},
+{t:'authz',k:'card',q:'What do good audit logs give you?',m:'Who accessed what and when, rapid breach detection and forensics, proof of compliance, and a view of unusual access.',s:'Deck 5, slide 14'},
+// 6a oauth
+{t:'oauth',k:'sort',q:'Postman reads your Gmail messages through OAuth 2.0. Who plays which role?',b:{'Resource owner':['You'],Client:['Postman'],'Authorization server':['Google login and consent service'],'Resource server':['Gmail API']},e:'The user agent (your browser) is only the tool through which you log in.',s:'Deck 6, slide 4; lab 4 part 2'},
+{t:'oauth',k:'sort',q:'Which grant type fits the situation?',b:{'Authorization code':['Web app with a logged-in user'],'Client credentials':['Nightly job between two servers'],'Device code':['App on a smart TV'],'Refresh token':['New access token without logging in again']},e:'Ask first: is there a user, and does the device have a browser?',s:'Deck 6, slide 5'},
+{t:'oauth',k:'order',q:'Put the authorization code flow in order.',a:['Client requests authorization','User logs in and consents','Client receives an authorization code','Client exchanges the code for an access token','Client calls the resource server with the token'],e:'The client never sees the user\'s credentials.',s:'Deck 6, slide 6'},
+{t:'oauth',k:'mc',q:'What does OpenID Connect add to OAuth 2.0?',a:['User authentication','Delegated access','Transport encryption','Fine-grained scopes'],e:'OAuth 2.0 answers "what can this app do?" and OIDC "who is this user?".',s:'Deck 6, slide 9'},
+{t:'oauth',k:'mc',q:'What does PKCE protect against?',a:['Interception of the authorization code','Theft of the user\'s password','Expiry of the refresh token','Excessive scopes on the consent screen'],e:'PKCE matters most for public clients such as mobile and single-page apps, which cannot keep a client secret.',s:'Deck 6, slide 8'},
+{t:'oauth',k:'mc',q:'Your access token is valid but lacks the Gmail scope. Which status code fits?',a:['403 Forbidden','401 Unauthorized','404 Not Found','301 Moved Permanently'],e:'403: we know who you are, but you have insufficient permission. 401 means that the credentials are missing or invalid.',s:'Lab 5'},
+{t:'oauth',k:'mc',q:'Why can a service validate Google\'s id_token without contacting Google for each token?',a:['It is a self-contained, signed JWT','It is an opaque reference token','It is encrypted with the user\'s password','It is stored in the browser session'],e:'The claims and signature are in the token. The service does need Google\'s public keys, which it can fetch and cache. An opaque reference token only means something to the issuer.',s:'Lab 5'},
+{t:'oauth',k:'sort',q:'Which JWT claim means what?',b:{iss:['Who issued the token'],sub:['Which user it is about'],iat:['When it was issued'],exp:['When it expires']},e:'Validity period = `exp` minus `iat`. Both are in Unix time (seconds).',s:'Lab 5'},
+{t:'oauth',k:'mc',q:'What do mutual TLS and DPoP have in common?',a:['They bind a token to a specific client','They replace the user consent screen','They shorten the authorization code','They encrypt the id_token claims'],e:'A stolen token is then useless to someone else, unlike a plain bearer token.',s:'Deck 6, slide 8'},
+{t:'oauth',k:'mc',q:'What does the Location header in a 301 response do?',a:['It tells the user agent which URL to go to','It tells the server where the user is located','It tells the client which scope is missing','It tells the browser where to store the cookie'],e:'The server generates it and the user agent follows it. OAuth uses redirects in the same way to return the code to the client.',s:'Lab 4 part 1'},
+{t:'oauth',k:'open',q:'Why is OAuth 2.0 alone not an authentication protocol, and how does OIDC solve this?',m:['OAuth 2.0 grants access to resources (authorization)','An access token says what an app may do, not who the user is','OIDC is a layer on top of OAuth 2.0','OIDC adds an id_token (JWT) with identity claims such as sub and iss'],s:'Deck 6, slide 9; lab 5'},
+{t:'oauth',k:'card',q:'What is a scope, and which principle does it support?',m:'It defines exactly which resources and actions an app may access. It supports least privilege and transparency on the consent screen.',s:'Deck 6, slide 7'},
+{t:'oauth',k:'card',q:'Where does an OpenID provider publish its configuration?',m:'At the discovery endpoint: `/.well-known/openid-configuration`.',s:'Lab 5'},
+// 6b zt
+{t:'zt',k:'multi',c:4,q:'Which are the core principles of zero trust in the deck? Select all that apply.',a:['Verify explicitly','Least privilege access','Assume breach','Context-aware policies','Trust the internal network','One strong perimeter'],e:'The last two are the old perimeter model that zero trust replaces.',s:'Deck 6, slide 12'},
+{t:'zt',k:'mc',q:'What does microsegmentation mainly prevent?',a:['Lateral movement after a breach','Phishing emails reaching users','Weak passwords being chosen','Software bugs being introduced'],e:'Isolated segments contain a breach. It fits the principle "assume breach".',s:'Deck 6, slide 13'},
+{t:'zt',k:'mc',q:'Which component evaluates context signals and decides on each request?',a:['Policy engine','Microsegmentation','Continuous monitoring','Single sign-on'],e:'The policy engine makes dynamic, risk-based decisions in real time.',s:'Deck 6, slide 13'},
+{t:'zt',k:'mc',q:'A vendor sells "zero trust in a box". What does the course say?',a:['Zero trust is a strategic journey, not a product','Zero trust is a product, but only for the cloud','Zero trust is a certification from NIST','Zero trust is a stricter type of firewall'],e:'Start with asset and identity discovery, then build context-aware policies with guidance from NIST and CISA.',s:'Deck 6, slide 16'},
+{t:'zt',k:'mc',q:'How does the course calculate risk?',a:['Likelihood x impact','Threat x asset value','Impact x cost to repair','Likelihood + vulnerability'],e:'How likely is the event, and how bad are the consequences?',s:'Deck 6, slide 32'},
+{t:'zt',k:'sort',q:'Use the severity matrix: what is the overall severity?',b:{Critical:['High impact, high likelihood'],High:['High impact, medium likelihood'],Medium:['Medium impact, medium likelihood'],Low:['Low impact, medium likelihood'],Note:['Low impact, low likelihood']},e:'High combined with low gives medium.',s:'Deck 6, slide 41'},
+{t:'zt',k:'sort',q:'Threat agent factor or vulnerability factor?',b:{'Threat agent':['Skill level','Motive','Opportunity','Size'],Vulnerability:['Ease of discovery','Ease of exploit','Awareness','Intrusion detection']},e:'Threat agent factors are about the attacker, vulnerability factors about the weakness. Together they give the likelihood.',s:'Deck 6, slides 33-37'},
+{t:'zt',k:'mc',q:'When does it cost the most to repair a software defect?',a:['After release','During field test','During unit test','During coding'],e:'The chart goes from $25 during coding to $16,000 after release, while most bugs are introduced early.',s:'Deck 6, slide 24'},
+{t:'zt',k:'mc',q:'Two admins share one account and a file is deleted. Which technical impact applies when you ask who did it?',a:['Loss of accountability','Loss of confidentiality','Loss of integrity','Loss of availability'],e:'The action cannot be traced to an individual. The deletion itself does affect integrity and availability.',s:'Deck 6, slide 34'},
+{t:'zt',k:'multi',c:5,q:'Which are business functions in OWASP SAMM? Select all that apply.',a:['Governance','Design','Implementation','Verification','Operations','Marketing','Procurement'],e:'Each function has three practices, such as threat assessment under design.',s:'Deck 6, slide 25'},
+{t:'zt',k:'open',q:'What is security by design, and why does it save money?',m:['Software is designed to be secure from the ground up','Security is part of every phase, not a final check','Most bugs are introduced early in development','Repair costs rise the later a defect is found'],s:'Deck 6, slides 20-24'},
+{t:'zt',k:'card',q:'CVE vs CVSS',m:'CVE: a unique identifier for a known vulnerability (custodian: MITRE). CVSS: a scoring system for its severity.',s:'Deck 6, slide 40'},
+{t:'zt',k:'card',q:'What is an APT? Give an example.',m:'Advanced persistent threat: a persistent, multi-stage attack to compromise a system and obtain information. APT groups are state-sponsored. Example: Stuxnet, against Iranian nuclear infrastructure.',s:'Deck 6, slide 38'},
+{t:'zt',k:'card',q:'Four steps of the DevSecOps approach',m:'Integrate throughout the lifecycle, break down silos, automate relentlessly, embrace a proactive mindset.',s:'Deck 6, slide 20'},
+// 7 ims
+{t:'ims',k:'multi',c:4,q:'Which are the four pillars of identity management? Select all that apply.',a:['Administration','Authentication','Authorization','Audit','Availability','Attestation'],e:'The four A\'s. Compared with AAA, administration (the account lifecycle) is added and accounting is called audit.',s:'Deck 7, slide 5'},
+{t:'ims',k:'sort',q:'Proofing, authentication, authorization or accounting?',b:{Proofing:['Checking an ID card when creating the account'],Authentication:['Verifying a FIDO2 key at login'],Authorization:['Allowing access to the HR folder'],Accounting:['Recording who opened the file']},e:'Proofing establishes identity once; authentication verifies it at every login.',s:'Deck 7, slide 7'},
+{t:'ims',k:'mc',q:'An employee moves from sales to finance and keeps all sales rights. What is this called?',a:['Privilege creep','Privilege escalation','Orphaned access','Credential stuffing'],e:'Prevent it by removing obsolete entitlements at every role change (mover). Privilege escalation is an attacker gaining higher rights.',s:'Deck 7, slide 9'},
+{t:'ims',k:'order',q:'Put the Defender and Intune response in order.',a:['Employee opens a malicious attachment','Defender detects abnormal behavior and alerts Intune','Intune marks the device non-compliant and quarantines it','Intune applies remediation policies','User access is restored after validation'],e:'Conditional Access blocks the user until device health is verified.',s:'Deck 7, slide 15'},
+{t:'ims',k:'sort',q:'Who does what in the Microsoft setup?',b:{'Defender for Endpoint':['Detects the attack'],Intune:['Checks device compliance'],'Conditional Access':['Allows or blocks the sign-in']},e:'Together they form a closed loop: detect, assess, enforce.',s:'Deck 7, slides 14-15'},
+{t:'ims',k:'mc',q:'A device is fully compliant. What does that say about the user?',a:['Nothing: user authentication is still essential','The user is trusted for that session','The user no longer needs MFA','The user is the owner of the device'],e:'Device posture informs the decision, but does not replace user authentication. Both must meet policy.',s:'Deck 7, slides 7 and 17'},
+{t:'ims',k:'mc',q:'What proves the claims of the device, rather than of the human?',a:['TPM certificate','FIDO2 key','Fingerprint','One-time password'],e:'FIDO2 keys validate human claims, TPM certificates device claims.',s:'Deck 7, slide 17'},
+{t:'ims',k:'mc',q:'How should you first roll out a new Conditional Access policy?',a:['As a pilot in report-only mode','For all users during the weekend','For all administrators at once','Only on unmanaged devices'],e:'Baseline, pilot, remediate, enforce gradually, and keep a rollback.',s:'Deck 7, slide 7'},
+{t:'ims',k:'mc',q:'In Intune, which assignment type installs an app automatically on enrolled devices?',a:['Required','Available','Optional','Compliant'],e:'Available apps are offered to users, who choose whether to install them.',s:'Lab 6 (Available: general knowledge)'},
+{t:'ims',k:'open',q:'Describe joiner, mover and leaver, with the main control for each.',m:['Joiner: automated provisioning from HR data with baseline roles','Mover: remove old entitlements at a role change','This prevents privilege creep','Leaver: revoke access immediately','Everywhere: IdP, local accounts, tokens and devices'],s:'Deck 7, slide 9'},
+{t:'ims',k:'card',q:'How do you secure service accounts?',m:'Eliminate hardcoded secrets, scope permissions tightly, rotate secrets and monitor token issuance.',s:'Deck 7, slide 9'},
+{t:'ims',k:'card',q:'RBAC vs ABAC',m:'RBAC uses static roles. ABAC uses real-time context such as user risk, device health and environment. (Deck 9, slide 7 calls ABAC static too, which contradicts this.)',s:'Deck 7, slide 8'},
+// 8a epp
+{t:'epp',k:'sort',q:'EPP, EDR or XDR?',b:{EPP:['First line of defense: antivirus, firewall, DLP'],EDR:['Continuous behavioral monitoring on endpoints'],XDR:['Correlates endpoint, network, cloud and apps']},e:'EPP prevents, EDR finds what got through on endpoints, XDR widens the view to the whole environment.',s:'Deck 8, slides 4-6'},
+{t:'epp',k:'sort',q:'Which specialized solution fits?',b:{Encryption:['Laptop left on the train'],NAC:['Checking a device before it joins the network'],MDM:['Wiping a stolen phone remotely'],Sandboxing:['Running a suspicious attachment in isolation']},e:'Encryption protects the data itself; MDM manages the mobile device.',s:'Deck 8, slide 7'},
+{t:'epp',k:'sort',q:'Which access control model?',b:{DAC:['File owner uses chmod'],MAC:['Labels such as Secret and Top Secret'],'Rule-based':['Firewall rules in sequence'],ABAC:['Department, time and location combined'],'Capability-based':['Unforgeable token that can be passed on']},e:'Ask who or what decides: the owner, the system, a rule, attributes or possession of a token.',s:'Deck 8, slides 10-16'},
+{t:'epp',k:'mc',q:'Rules: 1) 192.168.1.0/24 to 10.0.0.5, port 80, allow. 2) Any to 10.0.0.5, port 22, deny. 3) 10.0.0.0/24 to any, port 443, allow. 4) Any to any, deny. What happens to 192.168.1.20 to 10.0.0.5 on port 443?',a:['Denied by rule 4','Allowed by rule 1','Allowed by rule 3','Denied by rule 2'],e:'Rule 1 needs port 80, rule 2 port 22, and rule 3 a source in 10.0.0.0/24. The first match is rule 4.',s:'Deck 8, slide 14'},
+{t:'epp',k:'mc',q:'What is the main weakness of DAC?',a:['Malware inherits the permissions of the user','Users cannot change any permissions','Every decision needs a central administrator','It only works with classification labels'],e:'Whatever the user may do, malware running as that user may do as well.',s:'Deck 8, slide 11'},
+{t:'epp',k:'mc',q:'What is the difference between an ACL and a capability?',a:['An ACL is attached to the resource, a capability is held by the user','An ACL is held by the user, a capability is attached to the resource','An ACL is for networks only, a capability for files only','An ACL can be delegated, a capability cannot'],e:'Capabilities focus on what a user can do, ACLs on what a resource allows.',s:'Deck 8, slides 9 and 16'},
+{t:'epp',k:'mc',q:'Which hybrid model fits a defense organization?',a:['RBAC + MAC','RBAC + ABAC','DAC + ABAC','DAC + rule-based'],e:'It combines roles with mandatory classifications. RBAC + ABAC suits dynamic enterprise environments.',s:'Deck 8, slide 17'},
+{t:'epp',k:'mc',q:'Why does EDR detect fileless malware when signature-based tools miss it?',a:['It analyzes behavior instead of file patterns','It updates its signatures more often','It scans the hard disk more thoroughly','It blocks all unknown applications'],e:'Without a file there is no signature to match, but the behavior remains visible.',s:'Deck 8, slide 5'},
+{t:'epp',k:'open',q:'A hospital wants access rules for doctors, nurses and billing staff that also depend on shift and location. Which model(s) do you recommend?',m:['RBAC for the basis: roles per job function','ABAC for context: time and location','So a hybrid RBAC + ABAC','Least privilege: billing gets no medical records','Drawback: ABAC is complex to implement and maintain'],s:'Deck 8, slides 13, 15 and 17'},
+{t:'epp',k:'card',q:'Which three kinds of attributes does ABAC use?',m:'User (clearance, department, location), resource (classification, owner, data type) and environment (time, network location, security level).',s:'Deck 8, slide 15'},
+{t:'epp',k:'card',q:'Why is IoT hard to secure?',m:'Devices are very diverse and often have limited built-in security. This is critical in healthcare, retail and manufacturing.',s:'Deck 8, slide 8'},
+// 8b mobile
+{t:'mobile',k:'sort',q:'Typical for 4G or for 5G?',b:{'4G':['IMSI in cleartext at first attach','Diameter signaling'],'5G':['SUPI encrypted as SUCI','HTTP/2 and REST APIs in the core','Network slicing']},e:'5G improves protections but introduces a larger API and cloud attack surface.',s:'Deck 8, slides 23-25'},
+{t:'mobile',k:'mc',q:'How does SUCI stop IMSI-catchers?',a:['The identifier is encrypted with the home network\'s public key','The identifier is replaced by a random phone number','The identifier is sent over 3G instead of 4G','The identifier is stored only in the base station'],e:'Only the home network can decrypt it, so a rogue base station cannot track the subscriber by it.',s:'Deck 8, slide 24'},
+{t:'mobile',k:'mc',q:'How does a rogue base station force a downgrade?',a:['It broadcasts false system information with high power','It steals the SIM key from the operator','It jams the satellite uplink of the phone','It sends a malicious SMS to the subscriber'],e:'False SIBs push handsets to 2G/3G, which lack proper authentication. 5G Standalone helps to block this.',s:'Deck 8, slides 23 and 28'},
+{t:'mobile',k:'mc',q:'What can an attacker do with one stolen orchestration credential in 5G?',a:['Control all active slices at once','Read only the slice of one customer','Decrypt every SIM card key','Disable the GPS signal of handsets'],e:'Management is a single point of compromise, so slices need continuous auditing.',s:'Deck 8, slide 25'},
+{t:'mobile',k:'mc',q:'Where are the main security risks of satellite networks?',a:['Ground stations and management','Transponders in orbit','Distance to the satellite','Weather along the path'],e:'Transponders are exposed relays. Weather threatens availability, but the main attack surface is on the ground.',s:'Deck 8, slide 26'},
+{t:'mobile',k:'sort',q:'Match the mitigation to the network path.',b:{'4G/5G radio':['Automated band shifting'],'Cellular core':['Signaling rate limiting'],'Satellite link':['LEO/GEO failover']},e:'Each medium has its own availability threats: jamming, signaling floods, and rain fade or uplink jamming.',s:'Deck 8, slide 27'},
+{t:'mobile',k:'mc',q:'Your backup 5G link runs through the same fiber trench as your main line. What is the problem?',a:['One cut can take down both','The backup link is slower','The backup link is not encrypted','Both links share one IP address'],e:'True redundancy needs physically distinct infrastructure.',s:'Deck 8, slide 27'},
+{t:'mobile',k:'open',q:'What does "treat the carrier as untrusted" mean in practice?',m:['See the wireless network as an untrusted public bearer','Encrypt end-to-end (TLS 1.3 or IPsec) up to the host','Use mutual authentication (mTLS)','Rely on strong endpoint identity and posture checks','Collect your own telemetry, independent of carrier logs'],s:'Deck 8, slides 28 and 30'},
+{t:'mobile',k:'card',q:'What is wrong with SS7 and Diameter?',m:'They lack native mutual authentication, which allows location tracking and SMS interception.',s:'Deck 8, slide 23'},
+{t:'mobile',k:'card',q:'What is TT&C?',m:'Telemetry, tracking and control of satellites. A hijacked command link can redirect the payload or shut down transponders.',s:'Deck 8, slide 26'},
+// 9 iga
+{t:'iga',k:'order',q:'Put the Kerberos messages in order.',a:['KRB_AS_REQ','KRB_AS_REP','KRB_TGS_REQ','KRB_TGS_REP','KRB_AP_REQ'],e:'First the TGT (AS), then the service ticket (TGS), then access to the application (AP).',s:'Deck 9, slides 10-11'},
+{t:'iga',k:'sort',q:'With which key is it encrypted?',b:{'User password hash':['Timestamp in the AS_REQ'],'krbtgt key':['Ticket-granting ticket'],'Service account key':['Service ticket']},e:'So the client can hold the TGT and service ticket, but cannot read or alter them.',s:'Deck 9, slides 10-11'},
+{t:'iga',k:'mc',q:'Who decides what you may do in a Kerberos environment?',a:['The target service','The KDC','The ticket-granting service','The client workstation'],e:'Kerberos strictly proves identity. The service authorizes with local ACLs and the group memberships in the ticket.',s:'Deck 9, slide 9'},
+{t:'iga',k:'mc',q:'A workstation\'s clock is 12 minutes off and Kerberos logins fail. Why?',a:['The timestamps fall outside the 5-minute tolerance','The TGT is encrypted with an old password','The service ticket uses the wrong SPN','The KDC only supports AES-256'],e:'Timestamps prevent replay attacks, so NTP synchronization is essential.',s:'Deck 9, slide 12'},
+{t:'iga',k:'mc',q:'What is the best defense against Kerberoasting?',a:['Long passwords or gMSA for service accounts','Shorter lifetime for user passwords','A second domain controller','A larger clock skew tolerance'],e:'The service ticket is encrypted with the service account key, so a weak password can be cracked offline.',s:'Deck 9, slide 12'},
+{t:'iga',k:'mc',q:'One person can both create invoices and approve payments. Which control is missing?',a:['Separation of duties','Birthright provisioning','Just-in-time access','Single sign-on'],e:'SoD rules block hazardous permission pairs.',s:'Deck 9, slide 19'},
+{t:'iga',k:'sort',q:'Joiner, mover, leaver or review?',b:{Joiner:['Birthright access on day one'],Mover:['Old entitlements are pruned'],Leaver:['Tokens revoked at once'],Review:['Recertification campaign']},e:'Governance covers the entire lifecycle, to eliminate privilege creep.',s:'Deck 9, slide 19'},
+{t:'iga',k:'mc',q:'Which identities now form the majority in most organizations?',a:['Machine identities','Employees','External partners','Administrators'],e:'Bots, IoT devices and service accounts significantly outnumber people, and each is a potential entry point.',s:'Deck 9, slide 5'},
+{t:'iga',k:'mc',q:'What does just-in-time access limit?',a:['How long someone has permissions','How many devices someone can use','How often someone must log in','How many apps someone can open'],e:'Permissions exist only for the shortest necessary time, which minimizes over-permissioning.',s:'Deck 9, slide 7'},
+{t:'iga',k:'mc',q:'Someone logs in with a valid password on an unmanaged, infected laptop. How does the deck see this?',a:['As a breach in progress','As an acceptable risk with MFA','As a compliance issue only','As a normal hybrid work case'],e:'Modern policy checks both sides: user identity and device state.',s:'Deck 9, slide 8'},
+{t:'iga',k:'open',q:'Explain how Kerberos gives a user access to a file server without sending the password.',m:['The client proves itself to the KDC with an encrypted timestamp','The KDC returns a ticket-granting ticket (TGT)','With the TGT the client requests a service ticket for the SPN','The client presents the ticket and an authenticator to the server','The server validates it and makes the authorization decision itself'],s:'Deck 9, slides 9-11'},
+{t:'iga',k:'open',x:1,q:'Explain the main benefits of an Identity Governance and Administration (IGA) system: how does it manage access and support security and compliance?',m:['It manages access centrally over the entire lifecycle: joiner, mover, leaver','It periodically reviews access (recertification)','It enforces separation of duties','It covers human and machine identities','It provides audit trails for compliance'],s:'Deck 9, slides 4-5, 14 and 19'},
+{t:'iga',k:'card',q:'What is PBAC?',m:'Policy-based access control: dynamic policies that allow more granular and adaptive decisions. Watch out: this slide calls both RBAC and ABAC static, while decks 7 and 8 describe ABAC as real-time and context-aware.',s:'Deck 9, slide 7'},
+{t:'iga',k:'card',q:'Why should RC4-HMAC be disabled in Kerberos?',m:'It is weak encryption, which makes tickets easier to crack. Use AES-256.',s:'Deck 9, slide 12'},
+// 10 edr
+{t:'edr',k:'sort',q:'Traditional antivirus or advanced endpoint protection?',b:{Antivirus:['Signature-based','Effective against known threats only'],AEP:['Behavioral analysis','Detects zero-day threats','Automated response']},e:'AEP combines prevention, detection and automated response.',s:'Deck 10, slide 5'},
+{t:'edr',k:'order',q:'Put the incident response in order.',a:['Detect','Link','Investigate','Contain'],e:'Flag the signal, connect the related account, device and events, review the evidence, then isolate if warranted.',s:'Deck 10, slide 14'},
+{t:'edr',k:'mc',q:'What determines how much XDR can see?',a:['Which sources are integrated','How many analysts there are','How strong the passwords are','How large the signature database is'],e:'Unmanaged devices and missing identity integrations create blind spots.',s:'Deck 10, slides 13 and 15'},
+{t:'edr',k:'sort',q:'Match the operational problem to the solution.',b:{'Too many alerts':['Prioritize with corroborating evidence'],'Unclear ownership':['Name a decision owner and rehearse'],'Broad automation':['Require approval for disruptive steps']},e:'Tools alone do not fix operational friction.',s:'Deck 10, slide 16'},
+{t:'edr',k:'mc',q:'A user is logged in and the EDR agent on the laptop stops. What does zero trust do?',a:['It reassesses access because the risk changed','It waits until the next login','It relies on the earlier MFA check','It moves the user to the VPN'],e:'A change in context or risk leads to a new policy decision during the session.',s:'Deck 10, slide 12'},
+{t:'edr',k:'mc',q:'Is identity the new perimeter? What does the deck say?',a:['Identity is foundational, but not the whole architecture','Identity fully replaces endpoint security','Identity only matters for cloud applications','Identity is less important than network location'],e:'You also need device health, least privilege and detection.',s:'Deck 10, slide 11'},
+{t:'edr',k:'order',q:'How do you start with an identity-to-endpoint use case?',a:['Map the scope','Connect signals and owners','Test playbooks'],e:'Start with one critical application rather than everything at once.',s:'Deck 10, slide 17'},
+{t:'edr',k:'sort',q:'Wazuh: which port is for what?',b:{'TCP 1514':['Agent communication'],'TCP 1515':['Agent enrollment']},e:'You view the dashboard over HTTPS.',s:'Wazuh workshop'},
+{t:'edr',k:'mc',q:'Which version should a Wazuh agent have compared with the manager?',a:['The same or older','Always newer','The same or newer','It does not matter'],e:'So upgrade the manager first, and hold the agent package to prevent accidental upgrades.',s:'Wazuh workshop'},
+{t:'edr',k:'open',q:'Explain how EDR and XDR differ, with an example.',m:['EDR focuses on endpoints','XDR combines endpoint, identity, network and cloud signals','XDR correlates related events into one investigation','Example: a risky sign-in linked to unusual activity on the laptop','Coverage depends on the integrated sources'],s:'Deck 10, slides 13-14; deck 8, slides 5-6'},
+{t:'edr',k:'card',q:'Three types of blind spots',m:'Missing signals (unmanaged devices), overlooked access (service accounts, privileged access, legacy apps) and inconsistent data (mismatched identifiers or timestamps).',s:'Deck 10, slide 15'},
+{t:'edr',k:'card',q:'FIM and SCA in Wazuh',m:'FIM: file integrity monitoring, which reports changes to monitored files. SCA: security configuration assessment, which checks the configuration for weaknesses.',s:'Wazuh workshop'},
+{t:'edr',k:'card',q:'Four core technologies of advanced endpoint security',m:'AI and machine learning, behavioral analysis, automated response, and EDR/XDR.',s:'Deck 10, slide 6'}
+];
+// ---------- progress: Leitner boxes in localStorage ----------
+const KEY='eim-study-v1',DAY=864e5,GAPS=[0,1,2,4,8,16],app=document.getElementById('app');
+const idOf=i=>{let h=5381;for(const c of i.t+i.k+i.q)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+ITEMS.forEach(i=>i.id=idOf(i));
+let P={p:{},exam:'',log:[]},saveOK=true;
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.p)P={...P,...x}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{saveOK=false}};
+const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY)};
+const daysLeft=()=>P.exam?Math.round(Date.parse(P.exam)/DAY)-today():null;
+const st=i=>P.p[i.id],known=i=>(st(i)?.b||0)>=2,due=i=>st(i)&&st(i).d<=today();
+function grade(i,ok){
+  const s=st(i);
+  if(!ok)P.p[i.id]={b:0,d:today()};
+  else if(!s||s.d<=today()){ // only promote when it was due, so cramming does not inflate progress
+    const b=Math.min((s?.b||0)+1,5),left=daysLeft();let gap=GAPS[b];
+    if(left>0)gap=Math.min(gap,Math.max(1,Math.ceil(left/3))); // review faster as the exam gets closer
+    P.p[i.id]={b,d:today()+gap};
+  }
+  save();
+}
+// ---------- helpers ----------
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/`([^`]+)`/g,'<code>$1</code>');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const topic=id=>TOPICS.find(t=>t.id===id),of=id=>ITEMS.filter(i=>i.t===id);
+const auto=i=>i.k!=='open'&&i.k!=='card';
+const show=h=>{app.innerHTML=h;scrollTo(0,0)};
+const on=(sel,f)=>app.querySelectorAll(sel).forEach(e=>e.onclick=()=>f(e));
+let S=null,timer=null,keys=null;
+const nav=v=>document.querySelectorAll('[data-go]').forEach(e=>e.hidden=!v); // hidden during an exam, so it cannot be lost by accident
+const leave=()=>{nav(true);clearInterval(timer);S=null;keys=null};
+// ---------- home ----------
+function home(){
+  leave();
+  const d=ITEMS.filter(due).length,seen=ITEMS.filter(st).length,k=ITEMS.filter(known).length,left=daysLeft();
+  show(`<h1>${seen?(d?`${d} question${d>1?'s':''} to review today`:'Nothing left to review today'):'Start with a mixed round'}</h1>
+  <p class="mute">${k} of ${ITEMS.length} known. A question counts as known after two correct answers on different days.</p>
+  ${saveOK?'':'<p class="verdict no">This browser blocks storage, so progress will not be saved.</p>'}
+  <div class="row"><button class="main" id="go">Start practice</button><button id="mk">Mock exam: 10 questions</button></div>
+  <div class="row" style="margin-top:10px"><button id="xs">Practice exam-style questions</button><button id="ex">Quick test: 30 closed questions, 40 min</button></div>
+  <p class="row small" style="margin-top:18px"><label for="dt">Exam date</label><input type="date" id="dt" value="${esc(P.exam)}"><span class="mute">${left===null?'Set it to space your reviews up to the exam.':left>0?`${left} day${left>1?'s':''} left`:left===0?'Today. Good luck!':'This date has passed.'}</span></p>
+  <h2>Topics</h2>${TOPICS.map(t=>{const a=of(t.id),n=a.filter(known).length;return`<div class="topic"><span class="n">${t.n}</span><div>${esc(t.title)}<div class="small mute">${n} of ${a.length} known</div><div class="bar"><i style="width:${100*n/a.length}%"></i></div></div><div class="row"><button data-n="${t.id}" aria-label="Notes: ${esc(t.title)}">Notes</button><button data-t="${t.id}" aria-label="Practice: ${esc(t.title)}">Practice</button></div></div>`}).join('')}
+  ${P.log.length?`<h2>Exam results</h2><table>${P.log.slice(-8).reverse().map(l=>`<tr><td>${esc(l.d)} · ${l.m?'mock exam':'quick test'}</td><td>${l.s} / ${l.n}</td></tr>`).join('')}</table>`:''}
+  <p style="margin-top:36px" id="rs"><button class="quiet small" id="r1">Reset progress</button></p>`);
+  on('#go',()=>practice());on('#ex',exam);on('#mk',mock);on('#xs',()=>practice('x'));on('[data-t]',e=>practice(e.dataset.t));on('[data-n]',e=>notes(e.dataset.n));
+  app.querySelector('#dt').onchange=e=>{P.exam=e.target.value;save();home()};
+  on('#r1',()=>{app.querySelector('#rs').innerHTML='Delete all progress and exam results? <button id="r2">Delete</button> <button id="r3">Keep</button>';on('#r2',()=>{P={p:{},exam:P.exam,log:[]};save();home()});on('#r3',home)});
+}
+// ---------- notes ----------
+function notes(id){
+  leave();
+  show(`<h1>Notes</h1><p class="mute">Condensed from the slides and labs. Use Ctrl+F to search all topics.</p>${TOPICS.map(t=>`<section id="n-${t.id}"><h2>${t.n}. ${esc(t.title)}</h2>${t.notes.map(([h,l])=>`<h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}<p style="margin-top:12px"><button data-t="${t.id}">Practice this topic</button></p></section>`).join('')}`);
+  on('[data-t]',e=>practice(e.dataset.t));
+  if(id)document.getElementById('n-'+id).scrollIntoView();
+}
+// ---------- sessions ----------
+const setOf=t=>t==='x'?ITEMS.filter(i=>i.x):t?of(t):ITEMS;
+function practice(tid){
+  leave();
+  const pool=setOf(tid),d=shuffle(pool.filter(due)),fresh=shuffle(pool.filter(i=>!st(i)));
+  let list=[...d,...fresh];
+  if(list.length<(tid==='x'?99:tid?1:15))list=[...list,...shuffle(pool.filter(i=>st(i)&&!due(i))).sort((a,b)=>st(a).b-st(b).b)];
+  S={mode:'practice',tid,list:list.slice(0,tid==='x'?99:15),i:0,right:0,first:0,retry:new Set()};S.n=S.list.length;next();
+}
+function exam(){
+  leave();
+  // spread evenly over the topics
+  const piles=shuffle(TOPICS).map(t=>shuffle(of(t.id).filter(auto))),list=[];
+  while(list.length<30&&piles.some(p=>p.length))for(const p of piles)if(p.length&&list.length<30)list.push(p.pop());
+  S={mode:'exam',list:shuffle(list),i:0,res:[],end:Date.now()+40*6e4};S.n=S.list.length;nav(false);
+  timer=setInterval(()=>{const l=S.end-Date.now();if(l<=0)return finish();const c=document.getElementById('clock');if(c)c.textContent=clock()},1000);next();
+}
+// like the school's mock: 10 questions of 1 point, half choice and half typed, no feedback until the end
+function mock(){
+  leave();
+  const draw=k=>{const a=shuffle(ITEMS.filter(i=>i.k===k&&i.x)),b=shuffle(ITEMS.filter(i=>i.k===k&&!i.x));return[...a.slice(0,3),...b.slice(0,2)]};
+  S={mode:'mock',list:shuffle([...draw('mc'),...draw('open')]),i:0,res:[]};S.n=S.list.length;nav(false);next();
+}
+function write(){
+  keys=null;
+  app.querySelector('#body').innerHTML='<textarea aria-labelledby="q" placeholder="Type your answer"></textarea>';
+  app.querySelector('#act').innerHTML='<button class="main" id="nx">Next</button>';
+  const ta=app.querySelector('textarea'),keep=()=>S.res[S.i]={g:ta.value.trim()};
+  ta.oninput=keep;ta.focus({preventScroll:true});on('#nx',()=>{keep();S.i++;next()});
+}
+function selfGrade(s){
+  const open=s.list.map((it,j)=>({it,j})).filter(o=>o.it.k==='open');
+  nav(false);
+  show(`<h1>Grade your open answers</h1><p class="mute">Tick each point that is really in your answer. Your score per question follows from that.</p>${open.map(({it,j})=>`<div class="panel" data-j="${j}"><p><b>${esc(it.q)}</b></p><p class="given">${s.res[j]?.g?esc(s.res[j].g):'(no answer)'}</p>${it.m.map(x=>`<label class="check"><input type="checkbox"><span>${esc(x)}</span></label>`).join('')}<p class="small mute">Source: ${esc(it.s)}</p></div>`).join('')}<button class="main" id="sc">Show my score</button>`);
+  on('#sc',()=>{
+    nav(true);
+    const pts=s.list.map((it,j)=>{
+      const x=s.res[j];if(it.k!=='open'){if(x)grade(it,x.r);return x?.r?1:0}
+      const v=app.querySelectorAll(`[data-j="${j}"] input:checked`).length/it.m.length;if(x)grade(it,v>=.7);return v});
+    const tot=Math.round(10*pts.reduce((a,b)=>a+b,0))/10,d=new Date();
+    P.log.push({m:1,d:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toTimeString().slice(0,5),s:tot,n:s.n});save();
+    show(`<h1>${tot} out of ${s.n}</h1><p class="mute">Open questions give part marks for each point you ticked. Your teacher may grade differently.</p><div class="row"><button class="main" id="h">Home</button><button id="a">New mock exam</button></div>${s.list.map((it,j)=>`<div class="panel"><p><b>${j+1}. ${esc(it.q)}</b></p><p class="verdict ${pts[j]>=.7?'ok':'no'}">${Math.round(10*pts[j])/10} / 1</p><p class="given">${s.res[j]?.g?esc(s.res[j].g):'(no answer)'}</p>${it.k==='open'?`<ul>${it.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p><span class="mute">Correct:</span> ${esc(it.a[0])}</p><p>${esc(it.e)}</p>`}<p class="small mute">Source: ${esc(it.s)}</p></div>`).join('')}`);
+    on('#h',home);on('#a',mock);
+  });
+}
+const clock=()=>{const s=Math.max(0,Math.ceil((S.end-Date.now())/1000));return`${s/60|0}:${String(s%60).padStart(2,'0')}`};
+function next(){
+  S.commit=null;
+  if(S.i>=S.list.length)return finish();
+  const it=S.list[S.i],ex=S.mode!=='practice';
+  const label={mc:'Choose one',multi:'Select all that apply',order:'Tap the steps in the right order',sort:'Assign each item',open:S.mode==='mock'?'Type your answer':'Answer on paper or in your head first',card:'Answer in your head first'}[it.k];
+  show(`<div class="row small mute"><span>${ex||S.i<S.n?`Question ${S.i+1} of ${S.n}`:'Again: earlier mistakes'}</span><span style="margin-left:auto" id="clock">${S.end?clock():''}</span><button class="quiet" id="stop">${ex?'Hand in now':'Stop'}</button></div>
+  <div class="panel"><div class="small mute">${ex?'':esc(topic(it.t).title)+' · '}${label}</div><div class="q" id="q" tabindex="-1">${esc(it.q)}</div><div id="body"></div><div id="act" class="row" style="margin-top:18px"></div><div id="fb" aria-live="polite"></div></div>`);
+  on('#stop',()=>finish());
+  document.getElementById('q').focus({preventScroll:true});
+  S.mode==='mock'&&it.k==='open'?write():it.k==='open'||it.k==='card'?reveal(it):answer(it);
+}
+// builds the interactive part; returns via submit(ok, given)
+function answer(it){
+  const body=app.querySelector('#body'),act=app.querySelector('#act');
+  let ready,mark,given,ok;
+  act.innerHTML=`<button class="main" id="chk" disabled>${S.mode!=='practice'?'Next':'Check'}</button>`;
+  const chk=act.querySelector('#chk'),upd=()=>chk.disabled=!ready();
+  if(it.k==='mc'||it.k==='multi'){
+    const n=it.c||1,o=shuffle(it.a.map((x,j)=>({x,r:j<n}))).sort((a,b)=>/^All of/.test(a.x)-/^All of/.test(b.x)),sel=new Set();
+    body.innerHTML=o.map((v,j)=>`<button class="opt" aria-pressed="false"><kbd>${j+1}</kbd><span>${esc(v.x)}</span></button>`).join('');
+    const b=[...body.children];
+    const pick=j=>{if(!b[j]||b[j].disabled)return;if(it.k==='mc')sel.clear(),sel.add(j);else sel.has(j)?sel.delete(j):sel.add(j);b.forEach((e,q)=>e.setAttribute('aria-pressed',sel.has(q)));upd()};
+    b.forEach((e,j)=>e.onclick=()=>pick(j));keys=pick;
+    ready=()=>sel.size>0;ok=()=>o.every((v,j)=>v.r===sel.has(j));given=()=>[...sel].map(j=>o[j].x).join('; ');
+    mark=()=>b.forEach((e,j)=>{e.disabled=true;const s=sel.has(j),r=o[j].r;if(r||s){e.classList.add(r?'ok':'no');e.insertAdjacentHTML('beforeend',`<span class="mark">${r?(s?'Correct':'Correct answer'):'Your answer'}</span>`)}});
+  }else if(it.k==='order'){
+    let o;do o=shuffle(it.a.map((x,j)=>({x,j})));while(o.every((v,j)=>v.j===j));
+    const seq=[];
+    body.innerHTML=o.map(v=>`<button class="opt" aria-pressed="false"><kbd>·</kbd><span>${esc(v.x)}</span></button>`).join('');
+    const b=[...body.children],pick=j=>{if(!b[j]||b[j].disabled)return;const p=seq.indexOf(j);p<0?seq.push(j):seq.splice(p,1);b.forEach((e,q)=>{const n=seq.indexOf(q);e.setAttribute('aria-pressed',n>=0);e.querySelector('kbd').textContent=n<0?'·':n+1});upd()};
+    b.forEach((e,j)=>e.onclick=()=>pick(j));keys=pick;
+    ready=()=>seq.length===o.length;ok=()=>seq.every((x,j)=>o[x].j===j);given=()=>seq.map(j=>o[j].x).join(' → ');
+    mark=()=>b.forEach((e,j)=>{e.disabled=true;const r=seq.indexOf(j)===o[j].j;e.classList.add(r?'ok':'no');e.insertAdjacentHTML('beforeend',`<span class="mark">${r?'Correct':'Should be '+(o[j].j+1)}</span>`)});
+  }else{
+    const cats=Object.keys(it.b),o=shuffle(cats.flatMap(c=>it.b[c].map(x=>({x,c})))),got={};
+    body.innerHTML=o.map(v=>`<div class="line" role="group" aria-label="${esc(v.x).replace(/<[^>]+>/g,'')}"><div>${esc(v.x)} <span class="mark"></span></div><div class="row">${cats.map(c=>`<button aria-pressed="false">${esc(c)}</button>`).join('')}</div></div>`).join('');
+    const L=[...body.children];
+    L.forEach((l,j)=>l.querySelectorAll('button').forEach((e,c)=>e.onclick=()=>{got[j]=cats[c];l.querySelectorAll('button').forEach((x,q)=>x.setAttribute('aria-pressed',q===c));upd()}));
+    keys=null;ready=()=>Object.keys(got).length===o.length;ok=()=>o.every((v,j)=>got[j]===v.c);given=()=>o.map((v,j)=>`${v.x}: ${got[j]}`).join('; ');
+    mark=()=>L.forEach((l,j)=>{const r=got[j]===o[j].c;l.classList.add(r?'ok':'no');l.querySelectorAll('button').forEach(e=>e.disabled=true);l.querySelector('.mark').textContent=r?'· Correct':'· Should be '+o[j].c});
+  }
+  if(S.mode!=='practice')S.commit=()=>{if(ready())S.res[S.i]={r:ok(),g:given()}}; // keeps the current choice when handing in early or when time runs out
+  chk.onclick=()=>{
+    const r=ok();
+    if(S.mode!=='practice'){S.res[S.i]={r,g:given()};S.i++;return next()}
+    keys=null;mark();result(it,r);
+  };
+}
+function result(it,r){
+  score(it,r);
+  app.querySelector('#act').innerHTML='';
+  app.querySelector('#fb').innerHTML=`<div class="fb"><p class="verdict ${r?'ok':'no'}">${r?'Correct':'Not quite'}</p><p>${esc(it.e)}</p><p class="small mute">Source: ${esc(it.s)}${r?'':'. This one comes back later in this round.'}</p><button class="main" id="nx">Next</button></div>`;
+  go();
+}
+function go(){on('#nx',()=>{S.i++;next()});app.querySelector('#nx').focus({preventScroll:true});app.querySelector('#nx').scrollIntoView({block:'nearest'})}
+function score(it,r){
+  const again=S.i>=S.n;
+  // a repeat within the round never undoes the mistake: it stays due
+  if(!again){grade(it,r);S.first++;if(r)S.right++}
+  if(!r)S.list.push(it);
+}
+function reveal(it){
+  keys=null;const act=app.querySelector('#act'),fb=app.querySelector('#fb');
+  act.innerHTML='<button class="main" id="sh">Show answer</button>';
+  act.querySelector('#sh').onclick=()=>{
+    act.innerHTML='';const src=`<p class="small mute">Source: ${esc(it.s)}</p>`;
+    if(it.k==='card'){
+      fb.innerHTML=`<div class="fb"><p>${esc(it.m)}</p>${src}<div class="row"><button class="main" id="y">I knew it</button><button id="n">Not yet</button></div></div>`;
+      const f=r=>{score(it,r);S.i++;next()};on('#y',()=>f(true));on('#n',()=>f(false));fb.querySelector('#y').focus({preventScroll:true});
+    }else{
+      const need=Math.ceil(it.m.length*.7);
+      fb.innerHTML=`<div class="fb"><p><b>Tick the points you had.</b> ${need} of ${it.m.length} counts as correct.</p>${it.m.map(x=>`<label class="check"><input type="checkbox"><span>${esc(x)}</span></label>`).join('')}${src}<button class="main" id="nx">Next</button></div>`;
+      on('#nx',()=>{score(it,fb.querySelectorAll('input:checked').length>=need);S.i++;next()});
+    }
+    fb.scrollIntoView({block:'nearest'});
+  };
+}
+function finish(){
+  S.commit?.();nav(true);  clearInterval(timer);keys=null;const s=S;
+  if(s.mode==='practice'){
+    if(!s.first)return home();
+    const left=setOf(s.tid).filter(i=>due(i)||!st(i)).length;
+    show(`<h1>${s.right} of ${s.first} correct the first time</h1><p class="mute">${left?`${left} question${left>1?'s':''} still open ${s.tid?'in this set':'in total'}.`:'You are up to date here. Come back tomorrow for the next review.'}</p><div class="row">${left?'<button class="main" id="m">Another round</button>':''}<button id="h">Home</button></div>`);
+    on('#m',()=>practice(s.tid));on('#h',home);return;
+  }
+  if(s.done)return;s.done=true;
+  if(s.mode==='mock')return selfGrade(s);
+  s.list.forEach((it,j)=>{if(s.res[j])grade(it,s.res[j].r)});
+  const right=s.list.filter((_,j)=>s.res[j]?.r).length;
+  const d=new Date();P.log.push({d:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toTimeString().slice(0,5),s:right,n:s.n});save();
+  const by=TOPICS.map(t=>{const x=s.list.map((it,j)=>it.t===t.id?!!s.res[j]?.r:null).filter(v=>v!==null);return{t,n:x.length,r:x.filter(Boolean).length}}).filter(x=>x.n).sort((a,b)=>a.r/a.n-b.r/b.n);
+  const sol=it=>it.k==='sort'?Object.entries(it.b).map(([c,x])=>`${c}: ${x.join(', ')}`).join('; '):it.k==='order'?it.a.join(' → '):it.a.slice(0,it.c||1).join('; ');
+  const bad=s.list.map((it,j)=>({it,x:s.res[j]})).filter(o=>!o.x?.r);
+  show(`<h1>${right} of ${s.n} correct</h1><p class="mute">${Math.round(100*right/s.n)}%. A question only counts when it is entirely right, without part marks.</p><div class="row"><button class="main" id="h">Home</button><button id="a">New exam</button></div>
+  <h2>By topic, weakest first</h2><table>${by.map(x=>`<tr><td>${esc(x.t.title)}</td><td>${x.r} / ${x.n}</td></tr>`).join('')}</table>
+  ${bad.length?`<h2>Review your mistakes</h2>${bad.map(({it,x})=>`<div class="panel"><p><b>${esc(it.q)}</b></p><p><span class="mute">Your answer:</span> ${x?esc(x.g):'not answered'}</p><p><span class="mute">Correct:</span> ${esc(sol(it))}</p><p>${esc(it.e)}</p><p class="small mute">Source: ${esc(it.s)}</p></div>`).join('')}`:''}`);
+  on('#h',home);on('#a',exam);
+}
+document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>e.dataset.go==='home'?home():notes());
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(keys&&/^[1-9]$/.test(e.key))keys(e.key-1);
+  if(e.key==='Enter'&&(e.target.tagName!=='BUTTON'||e.target.classList.contains('opt'))){const c=document.getElementById('chk');if(c&&!c.disabled){e.preventDefault();c.click()}}
+});
+home();
+</script></body></html>
