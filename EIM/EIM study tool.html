@@ -93,7 +93,7 @@ body{--dl:var(--line);--da:var(--ac);--do:var(--on);--ds:var(--soft);--dc:var(--
 @media print{.cv{max-height:none}.dgx button,.dgbar{display:none}.dgx{break-inside:avoid}.dgx .k.off,.cv{color:inherit!important}.dgx .k.off *,.cv *{visibility:visible}.cv::after{content:none}}
 /*END-DG-CSS*/
 </style></head><body>
-<header><div><b>EIM study tool</b><button class="quiet" data-go="home">Home</button><button class="quiet" data-go="notes">Notes</button></div></header>
+<header><div><b>EIM study tool</b><button class="quiet" data-go="home">Home</button><button class="quiet" data-go="notes">Notes and diagrams</button></div></header>
 <main id="app"></main>
 <script>
 /*DG-JS*/
@@ -147,7 +147,7 @@ document.addEventListener('click',ev=>{if(open(ev))return ev.preventDefault();co
 document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&open(ev))ev.preventDefault()});
 const at=(k)=>(typeof DIAGRAMS==='undefined'?[]:DIAGRAMS).filter(d=>[].concat(d.at).includes(k)).map(html).join('');
 const bar=n=>`<div class="dgbar"><button type="button" aria-pressed="false" data-recall>Test me: cover the notes</button><span style="color:var(--dm);font-size:15px">Say each part out loud before you uncover it.</span></div>`;
-return{at,bar,recall}})();
+return{at,bar,recall,html}})();
 /*END-DG-JS*/
 const TOPICS=[
 {id:'trust',n:'1',title:'Trust, identity and authentication',notes:[

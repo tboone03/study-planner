@@ -35,7 +35,7 @@ code{display:block;background:var(--bg);border:1px solid var(--line);border-radi
 @media(max-width:480px){main{padding:20px 14px 60px}.exams>li{grid-template-columns:78px 1fr}.panel{padding:16px}}
 @media(max-width:480px){nav{padding:4px}nav button{padding:6px 9px;font-size:15px}}
 @media print{nav{display:none}body{background:#fff}.panel,.day{break-inside:avoid}}
-</style></head><body><nav aria-label="Study tools"><button data-tab="planner">Planner</button><button data-tab="eim">EIM</button><button data-tab="law">IT &amp; Law</button><button data-tab="def">Defensive</button><button data-tab="videos">Videos</button></nav>
+</style></head><body><nav aria-label="Study tools"><button data-tab="planner">Planner</button><button data-tab="dia">Diagrams</button><button data-tab="eim">EIM</button><button data-tab="law">IT &amp; Law</button><button data-tab="def">Defensive</button><button data-tab="videos">Videos</button></nav>
 <div id="file" role="alert" hidden><b>The tools cannot open from here.</b> Your browser may only read this one file. Start <b>Study planner</b> from your app menu, then <a id="move" href="http://localhost:8790/">continue there with your ticks</a>.</div>
 <main id="v-planner">
 <h1>Study planner</h1><p class="mute" id="date"></p>
@@ -88,7 +88,7 @@ const DAYS=[
 ['2027-01-18',['d14','def','Answer the theory questions out loud',Q],['d15','def','Rehearse one demo per assignment. Early night']],
 ['2027-01-19',['d16','def','Oral exam. Labs running and ready to show']],
 ['2027-01-20',['c3','cloud','Final check of the repo and report, then hand in this morning']]];
-const TOOLS={eim:EIM[1],law:'ITLAW/ITLAW-study-guide.html',def:Q[1]};
+const TOOLS={dia:'Diagrams.html',eim:EIM[1],law:'ITLAW/ITLAW-study-guide.html',def:Q[1]};
 const VIDS=[V11,V12,V21,V22,V31,V32,V41,V42,V43,V51,V52,V61,V62,V71,V72];
 const KEY='study-planner-2027';let S={done:{},slot:''};
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.done)S={...S,...x}}catch{}
