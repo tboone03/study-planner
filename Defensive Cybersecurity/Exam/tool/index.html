@@ -182,6 +182,55 @@ details.model summary{cursor:pointer;color:var(--accent);font-weight:500}
   .ptable th{font-size:10px;letter-spacing:0;overflow-wrap:normal}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/*DG-CSS*/
+body{--dl:var(--line);--da:var(--accent);--do:var(--accent-ink);--ds:var(--accent-soft);--dc:var(--surface);--db:var(--bg);--dm:var(--muted);--dg:var(--good);--dr:var(--bad);--dw:var(--warn)}
+.dgx{margin:14px 0 20px;padding:14px 16px;border:1px solid var(--dl);border-radius:10px;background:var(--dc);font-size:15px;line-height:1.4;container-type:inline-size}
+.dgx figcaption{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;font-weight:600;font-size:16px;margin-bottom:12px}
+.dgx figcaption button,.dgbar button{font:inherit;font-size:14px;font-weight:600;min-height:36px;padding:4px 12px;border:1px solid var(--da);border-radius:8px;background:none;color:var(--da);cursor:pointer;flex:none;white-space:nowrap}
+.dgx figcaption button[aria-pressed=true],.dgbar button[aria-pressed=true]{background:var(--da);color:var(--do)}
+.dgx .nt{margin:12px 0 0;color:var(--dm);font-size:14px}
+.dgx b{display:block}.dgx i{font-style:normal;font-weight:600;color:var(--da)}
+.dgx .bx,.dgx .fw>li,.dgx .gr>div{border:1px solid var(--dl);border-radius:7px;padding:7px 10px;background:var(--db);min-width:0;overflow-wrap:break-word}
+.dgx .good{background:color-mix(in srgb,var(--dg) 15%,var(--dc))!important;border-color:var(--dg)!important}
+.dgx .bad{background:color-mix(in srgb,var(--dr) 13%,var(--dc))!important;border-color:var(--dr)!important}
+.dgx .mid{background:color-mix(in srgb,var(--dw) 17%,var(--dc))!important;border-color:var(--dw)!important}
+.dgx .key{border-color:var(--da)!important;box-shadow:inset 0 0 0 1px var(--da)}
+.dgx .fw{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.dgx .fw>li{margin:0;position:relative}
+.dgx .fw>li+li::before{content:"\2193";position:absolute;left:14px;top:-24px;font-size:17px;color:var(--dm)}
+@container(min-width:560px){.dgx .fw.h{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:26px}.dgx .fw.h>li+li::before{content:"\2192";left:-22px;top:calc(50% - 12px)}}
+.dgx .lp{margin:8px 0 0;font-weight:600;color:var(--da)}
+.dgx .sq{display:grid;position:relative;row-gap:10px}
+.dgx .sq .ac{border:1px solid var(--da);border-radius:7px;background:var(--ds);padding:5px 4px;margin:0 4px;text-align:center;font-weight:600;font-size:14px;z-index:1;overflow-wrap:break-word;min-width:0}
+.dgx .sq .ll{position:absolute;top:0;bottom:0;border-left:2px dotted var(--dl)}
+.dgx .sq .ms{z-index:1;text-align:center;min-width:0}.dgx .sq .ms span.tx{background:var(--dc);padding:0 4px}
+.dgx .sq .ar{height:0;border-top:2px solid var(--dm);position:relative;margin-top:5px}
+.dgx .sq .ar::after{content:"";position:absolute;top:-6px;border:5px solid transparent}
+.dgx .sq .r .ar::after{right:-2px;border-left:9px solid var(--dm);border-right:0}.dgx .sq .l .ar::after{left:-2px;border-right:9px solid var(--dm);border-left:0}
+.dgx .sq .ev .ar{border-color:var(--dr)}.dgx .sq .ev.r .ar::after{border-left-color:var(--dr)}.dgx .sq .ev.l .ar::after{border-right-color:var(--dr)}
+.dgx .gr{display:grid;gap:5px}.dgx .gr>.hd{background:none;border-color:transparent;font-weight:600;color:var(--dm);align-self:end}.dgx .gr>.rh{background:none;border-color:transparent;font-weight:600;align-self:center;padding-left:0}
+.dgx .gr.n>div{text-align:center}
+.dgx .gr .lb{display:none}
+@container(max-width:480px){.dgx .gr:not(.n){grid-template-columns:1fr!important}.dgx .gr:not(.n)>.hd{display:none}.dgx .gr:not(.n)>.rh{margin-top:8px;padding-bottom:0}.dgx .gr:not(.n) .lb{display:inline;color:var(--dm)}.dgx .gr.n>div{padding:6px 2px;font-size:13px;overflow-wrap:normal}
+.dgx .sq .ac{font-size:12px;margin:0 2px;padding:5px 1px;overflow-wrap:normal}}
+.dgx .rw{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.dgx .rw .bx{text-align:center}
+.dgx .cn{text-align:center;padding:3px 0;color:var(--dm);font-size:14px}.dgx .cn::before{content:"\2193\00a0"}
+@container(max-width:480px){.dgx .rw:has(.bx:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}.dgx .rw .bx{padding:6px 2px}.dgx .rw:has(.bx:nth-child(3)) .bx{font-size:12px}}
+.dgx .tr{display:grid;gap:6px}.dgx .tr>div{display:grid;grid-template-columns:3fr 2fr;gap:28px;align-items:center}
+.dgx .tr>.bx{display:block}.dgx .tr .ex{position:relative}.dgx .tr .ex::before{content:"\2192";position:absolute;left:-22px;top:calc(50% - 12px);color:var(--dm);font-size:17px}
+.dgx .tr p{margin:0;padding-left:14px;color:var(--dm);font-weight:600}.dgx .tr p::before{content:"\2193\00a0"}
+.dgx .ln{display:grid;gap:6px 0}.dgx .ln .pt{border-top:3px solid var(--da);padding:8px 6px 0 0;position:relative;min-width:0}.dgx .ln .pt::before{content:"";position:absolute;left:0;top:-8px;width:13px;height:13px;border-radius:50%;background:var(--da)}
+.dgx .ln .sp{border-radius:6px;padding:4px 8px;text-align:center;border:1px solid}
+.dgx .k{border-bottom:2px solid color-mix(in srgb,var(--da) 45%,transparent)}
+.dgx .k.off{color:transparent!important;background:var(--ds);border-radius:4px;border-bottom:2px dashed var(--da);cursor:pointer;user-select:none}.dgx .k.off *{visibility:hidden}
+.k.off:focus-visible,.cv:focus-visible,.dgx button:focus-visible{outline:3px solid var(--da);outline-offset:2px}
+.cv{color:transparent!important;border-radius:8px;background:var(--ds)!important;cursor:pointer;position:relative;user-select:none;min-height:34px;max-height:84px;overflow:hidden!important;outline:1px dashed var(--da);list-style:none}.cv *{visibility:hidden}
+.cv::after{content:"Say it out loud first, then click to check";position:absolute;left:12px;top:6px;right:8px;color:var(--da);font:600 14px system-ui,sans-serif;visibility:visible;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dgbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 18px}
+.cv+.cv{margin-top:6px!important}
+.dgx :is(.good,.bad,.mid):has(.k.off){background:var(--db)!important;border-color:var(--dl)!important}
+@media print{.cv{max-height:none}.dgx button,.dgbar{display:none}.dgx{break-inside:avoid}.dgx .k.off,.cv{color:inherit!important}.dgx .k.off *,.cv *{visibility:visible}.cv::after{content:none}}
+/*END-DG-CSS*/
 </style>
 
 <header>
@@ -240,6 +289,87 @@ details.model summary{cursor:pointer;color:var(--accent);font-weight:500}
 
 <script src="../../../vendor/marked.min.js"></script>
 <script src="../../../vendor/purify.min.js"></script>
+<script>
+/*DG-JS*/
+const DIAGRAMS=[
+{at:'GOVERN|what-is-defensive',c:'The six functions of NIST CSF 2.0',t:'rows',r:[['!|[[GOVERN]] :: What matters, who decides? Steers the other five'],'sets priorities for',['[[IDENTIFY]] :: What do we have?','[[PROTECT]] :: Lower likelihood and impact'],'then',['[[DETECT]] :: Do we see it?','[[RESPOND]] :: Contain it','[[RECOVER]] :: Restore it']]},
+{at:'GOVERN|governance-first',c:'The document pyramid: how binding is it?',t:'rows',r:[['!|[[Policy]] :: "Remote access requires MFA." Mandatory'],'made measurable in',['[[Standard]] :: "WireGuard with TOTP MFA." Mandatory'],'carried out with',['[[Procedure]] :: "How to enrol a user: step 1..." Mandatory'],'with advice in',['~|[[Guideline]] :: "Prefer passkeys." [[Not mandatory]]']]},
+{at:'GOVERN|risk-vocabulary',c:'The 5x5 matrix: likelihood x impact',t:'grid',n:1,h:['L \\ I','1','2','3','4','5'],r:[5,4,3,2,1].map(l=>[String(l),...[1,2,3,4,5].map(i=>{const v=l*i;return(v<=6?'+|':v>=15?'-|':'~|')+(l===4&&i===5?'[[20 Duvel]]':v)})]),note:'Up to about 6: [[monitor]]. Middle: [[plan treatment]] with owner and date. From about 15: [[treat now, escalate]].'},
+{at:'GOVERN|risk-treatment',c:'Four ways to treat a risk',t:'tree',q:[['Stop the risky activity?','[[Avoid]] :: never expose brewing control','no, we need it'],['Lower likelihood or impact with controls?','[[Mitigate]] :: MFA, offline backups','or'],['Move part of the impact to another party?','[[Transfer]] :: insurance; you stay [[accountable]]','or']],end:'[[Accept]] :: signed by the [[risk owner]], with a [[review date]]'},
+{at:'GOVERN|threat-modeling-dfd',c:"Shostack's four questions and their tools",t:'flow',s:['What are we working on? :: [[DFD]]','What can go wrong? :: [[STRIDE]]','What do we do about it? :: [[Mitigations]]','Did we do a good job? :: [[Review]]'],loop:'repeat on every change'},
+{at:'GOVERN|stride',c:'STRIDE: which property does it break?',t:'grid',n:1,h:['','Threat','Breaks'],r:[['S','[[Spoofing]]','[[Authentication]]'],['T','[[Tampering]]','[[Integrity]]'],['R','[[Repudiation]]','[[Non-repudiation]]'],['I','[[Information disclosure]]','[[Confidentiality]]'],['D','[[Denial of service]]','[[Availability]]'],['E','[[Elevation of privilege]]','[[Authorisation]]']]},
+{at:['GOVERN|attack-framework','DETECT|detect-intro'],c:'The Duvel chain: four chances before 01:30',t:'flow',v:1,s:['+|[[Initial Access]] :: T1566 phishing / T1133 remote services','+|[[Execution and Persistence]] :: T1204 / T1053','+|[[Privilege Escalation and Lateral Movement]] :: T1078 / T1021','~|[[Collection and Exfiltration]] :: T1005 / T1567, the 88 GB leaves','-|[[Impact]] :: T1486 encryption, the first thing they saw'],note:'This is a [[reconstruction]], not confirmed. Data is stolen [[before]] encryption, so backups alone are [[not enough]].'},
+{at:'A1|2.',c:'My DFD: three crossings of a trust boundary',t:'grid',h:['','From','To'],r:[['A','[[internet]] (new hires)','[[HR onboarding portal]]'],['B','[[US subsidiary]]','[[office]], over VPN / domain trust'],['C','office ([[HRIS]])','[[payroll provider]]']],note:'STRIDE per element: process = [[all six]], store = [[T, R, I, D]], flow = [[T, I, D]].'},
+{at:'A1|2.',c:'R-04 Ransomware: what do the controls buy?',t:'flow',s:['-|Current: 4 x 5 = [[20]] :: scored with the [[existing]] controls','Add proposed controls :: likelihood 4 to [[3]], impact 5 to [[3]] (segmentation, backups)','~|Residual: 3 x 3 = [[9]] :: scored [[after]] the proposed controls'],nn:1},
+{at:'CRYPTO|crypto-bouwstenen',c:'Diffie-Hellman without authentication',t:'seq',a:['Alice','Mallory','Bob'],m:[[0,1,'My public value'],[1,0,'[[Secret 1]] agreed, Alice thinks this is Bob',1],[1,2,'A different public value',1],[2,1,'[[Secret 2]] agreed, Bob thinks this is Alice',1]],note:'Eve (only listens) [[cannot]] compute the secret. Mallory (active) can sit in between, so you need [[certificates or signatures]].'},
+{at:'CRYPTO|crypto-systemen',c:'Hybrid encryption in four steps',t:'flow',s:['Make a random [[symmetric]] key','Encrypt the [[data]] with it (fast)','Encrypt that [[key]] with the receiver\'s [[public]] key','Send [[both]]'],note:'[[TLS]] works this way.'},
+{at:'CRYPTO|crypto-systemen',c:'Hash, MAC or signature?',t:'grid',h:['','Hash','MAC','Signature'],r:[['Key','[[none]]','[[shared secret]]','[[private signs, public verifies]]'],['Integrity','~|only if the hash itself is protected','+|yes','+|yes'],['Who made it?','-|[[no]]','~|only [[key holders]] can check','+|[[anyone]] can check'],['Non-repudiation','-|no','-|[[no]], both have the key','+|[[yes]]']]},
+{at:'CRYPTO|crypto-eigenschappen',c:'A key is stolen. Which traffic stays safe?',t:'line',p:['Earlier sessions :: the past','Key stolen','Attacker pushed out :: the future'],sp:[[1,2,'+|[[Forward]] secrecy protects this'],[3,4,'+|[[Backward]] secrecy protects this']],note:'Forward secrecy is the answer to [[harvest now, decrypt later]]. The names feel the wrong way round.'},
+{at:'CRYPTO|crypto-praktijk',c:'TLS handshake',t:'seq',a:['Client','Server'],m:[[0,1,'Options, in order of [[preference]]'],[1,0,'Picks one, sends its [[certificate]]'],[0,1,'Continues only if: [[trusted CA, valid, not revoked]]'],[1,0,'Data protected with [[AEAD]]']],note:'[[Mutual TLS]]: the client also sends a [[certificate]].'},
+{at:'CRYPTO|crypto-praktijk',c:'TOTP: how do both sides get the same six digits?',t:'rows',r:[['Your phone :: [[secret]] + [[time / 30 s]]','Server :: same [[secret]] + same [[time]]'],'both compute',['!|[[HMAC]]([[secret, T]]) :: shortened to six digits'],'then',['Equal? You are in. No [[encryption]], only hashing']]},
+{at:['CRYPTO|assignment-2','A2|2.'],c:'My certificate chain',t:'rows',r:[['!|[[Root CA]] :: self-signed, 10 years, pathlen [[1]]. Keep it [[offline]]'],'signs',['[[Intermediate CA]] :: 10 years, pathlen [[0]]. Does the daily signing'],'signs',['+|[[Leaf]]: thomas.boone.ucll.be :: 1 year, [[not a CA]]']],note:'[[Intermediate]] stolen: [[revoke and replace it]]. [[Root]] stolen: [[every client]] needs a new trust anchor. Error "unknown authority": the [[intermediate]] was missing.'},
+{at:'IDENTIFY|identify-intro',c:'Identify: three questions, in this order',t:'flow',s:['What do we [[have]]? :: [[asset management]]','How can it be [[reached]]? :: [[attack surface]]','Where is it [[weak]]? :: [[vulnerability management]]']},
+{at:'IDENTIFY|vulnerability-management',c:'From score to priority',t:'rows',r:[['CVE :: [[which]] vulnerability','CVSS :: how [[severe]], 0-10','EPSS :: [[chance]] of exploitation soon','KEV :: exploited [[now]]'],'plus four questions about your environment',['[[Reachable?]]','[[Being exploited?]]','[[Critical asset?]]','[[Cost of the fix?]]'],'gives',['!|Priority with a deadline']]},
+{at:['IDENTIFY|vuln-cycle'],c:'The vulnerability cycle',t:'flow',v:1,s:['[[Discover]] :: scans, advisories, inventory','[[Enrich]] :: asset, owner, exposure','[[Prioritise]] :: a ranked list, not a 400-page report','[[Remediate]] :: patch, reconfigure, isolate or accept','!|[[Verify]] :: rescan; the most [[skipped]] step'],loop:'it is a cycle, not a scan'},
+{at:'A3|2.',c:'Chain 1: from a web page to the database',t:'flow',s:['portal02 :: [[info.php]] shows DB host and user root','files01 :: open share, [[root password]] in a 2019 script','-|db01 :: [[login works]]']},
+{at:'A3|2.',c:'Chain 2: from a web page to the brewing',t:'flow',s:['scada01 :: page [[without login]] shows the maintenance login','[[Telnet]] :: login works','-|Control of brewing :: Modbus [[502]] has no login']},
+{at:'PROTECT|iam',c:'Identity and access: which concept answers which question?',t:'flow',s:['[[Identification]] :: Who claims to be here?','[[Authentication]] :: Can they prove it?','[[Authorisation]] :: What may they do?','[[Accounting]] :: What did they do?'],note:'Attackers mostly [[reuse a valid credential]] (T1078). Then [[authorisation and accounting]] decide the outcome.'},
+{at:'PROTECT|mfa-and-privilege',c:'How well does it resist phishing?',t:'rows',r:[['-|[[Password, PIN]] :: none'],'better',['~|[[TOTP or SMS code]] :: low to medium: a relay can replay it'],'better',['~|[[Push]] :: medium: MFA fatigue'],'best',['+|[[FIDO2 key, passkey]] :: high: bound to the [[real site]]']]},
+{at:'PROTECT|hardening',c:'Hardening is a cycle of five steps',t:'flow',v:1,s:['[[Benchmark]] :: for the exact OS and version','[[Measure]] :: baseline','[[Decide]] :: what does not fit, in writing','[[Harden]] :: in batches, with a way back','!|[[Re-measure]] :: the [[delta]] is the evidence'],loop:'one measurement rots; SCA keeps checking'},
+{at:'A4|2.',c:'Wazuh: how does an event travel?',t:'flow',s:['Agent :: SCA, FIM, logs','Manager :: from agent on TCP [[1514]], enrolment [[1515]]','[[Indexer]] :: stores','[[Dashboard]] :: shows, port 443']},
+{at:'A4|3.',c:'My hardening result: CIS checks passed',t:'flow',s:['~|Baseline :: [[145]] of 246 = [[58.9%]]','[[32]] checks fixed :: 0 regressions, 2 argued deviations','+|Re-measured :: [[177]] of 246 = [[72.0%]]'],nn:1},
+{at:'PROTECT|segmentation',c:'Which zone may start a connection to what?',t:'grid',w:'minmax(0,1fr) minmax(0,2fr) minmax(0,2fr)',h:['','May start','Never'],r:[['DMZ','+|internet, one app port inward','-|direct [[DB or OT]]'],['Office','+|internet by proxy, DMZ apps, ERP','-|any [[OT protocol]]'],['Servers','+|only what the app needs','-|[[browsing the internet]]'],['OT','+|[[nothing]] outbound by default','-|internet, mail, office shares'],['Management','+|admin ports into other zones','-|being reachable from [[user VLANs]]']]},
+{at:'PROTECT|ids-ips',c:'IDS or IPS?',t:'grid',h:['','IDS','IPS'],r:[['Position','watches a [[copy]]','sits [[in the path]]'],['Action','[[alerts]]','[[drops]]'],['Wrong rule costs','analyst [[minutes]]','[[legitimate business]] stops']],note:'Start in [[detection]] mode, learn the baseline, then move trusted rules to blocking.'},
+{at:['PROTECT|assignment-5','A5|2.'],c:'My lab: what does every flow cross?',t:'rows',r:[['WAN 192.168.150.0/24 :: PARTNER-PC'],'crosses',['!|[[FW01]] (OPNsense) :: default deny, [[logged]]'],'three internal zones',['OFFICE [[10.10.10.0/24]] :: OFFICE-PC','MGMT [[10.10.30.0/24]] :: JUMP01','SERVERS [[10.10.20.0/24]] :: SRV-RDP, SRV-LNX']]},
+{at:['PROTECT|third-party-access','A5|3.'],c:'Which path works, and what blocks the rest?',t:'grid',w:'minmax(0,2fr) minmax(0,3fr)',h:['Path','Result'],r:[['Partner to JUMP01','+|allowed over [[Tailscale]] (GitHub login with 2FA)'],['JUMP01 to SRV-RDP','+|allowed on [[3389]]'],['Partner straight to SRV-RDP','-|blocked by "[[Default deny WAN]]"'],['OFFICE to SRV-RDP','-|blocked by "[[Default deny LAN]]"'],['SERVERS to internet','-|blocked by "[[Egress deny SERVERS]]"']]},
+{at:'DETECT|detect-log-sources',c:'An attack told in event IDs',t:'flow',v:1,s:['[[4625]] many times :: guessing passwords','-|[[4624]], logon type [[10]] :: RDP login works, right after the failures','[[4720]] :: new user account','[[4732]] :: added to Administrators','-|[[1102]] :: audit log cleared'],note:'Already sent to Wazuh? Then clearing the local log [[no longer erases it]].'},
+{at:'DETECT|detect-siem',c:'The path of one log line',t:'flow',v:1,s:['[[Collect]] :: agent, or syslog from OPNsense','!|[[Decode]] :: raw text becomes [[fields]]; the real work','[[Match]] :: rules compare the [[fields]]','[[Alert]] :: stored from level [[3]]','[[Store and show]] :: indexer and dashboard'],note:'No decoder, no [[fields]], [[no rule can match]].'},
+{at:'DETECT|detect-rules',c:'Four shapes of a detection rule',t:'grid',h:['','Fires when','Example'],w:'minmax(0,1fr) minmax(0,2fr) minmax(0,2fr)',r:[['[[Single event]]','one event is suspicious alone','log cleared, 1102'],['[[Threshold]]','the same event N times in a window','5 failed logons in 2 min'],['[[Sequence]]','B follows A, linked by a field','failures, then success'],['[[Absence]]','something expected stops','an agent goes silent']]},
+{at:'DETECT|detect-alert-quality',c:'Right or wrong alarm?',t:'grid',n:1,h:['','Attack','No attack'],r:[['Rule fires','+|[[True positive]]','~|[[False positive]] :: costs [[time and trust]]'],['Rule quiet','-|[[False negative]] :: costs [[the incident]]','+|[[True negative]]']]},
+{at:'DETECT|detect-to-respond',c:'From alert to incident',t:'flow',v:1,s:['[[Analyse]] :: DE.AE-02','[[Correlate]] :: DE.AE-03','[[Estimate impact and scope]] :: DE.AE-04','[[Add context, inform]] :: DE.AE-07 and -06','-|[[Declare]] :: DE.AE-[[08]], criteria are met'],note:'Then Respond starts with [[RS.MA-01]]. The other outcomes are close, or investigate further.'},
+{at:'A6|2.',c:'Rule A: failures, then a login',t:'flow',s:['100100 :: level 3: [[each failed logon]]','100101 :: level 8: [[5 failures]], one source, [[2 min]]','-|100102 :: level 13: [[RDP success]] from that source within [[10 min]]']},
+{at:'A6|2.',c:'Wazuh rules B, C and D: what fires them?',t:'grid',h:['','Fires on','Level'],r:[['B: 100111','firewall blocks the [[jump host]]','[[10]]'],['C: 100120','[[new local account]] (4720)','[[12]]'],['C: 100121','account added to [[local admins]] (4732)','[[13]]'],['D: 100130','[[Security log cleared]] (1102)','[[14]]']]},
+{at:'RESPOND|respond-intro',c:'Where does Respond start and stop?',t:'rows',r:[['Detect: [[DE.AE-08]] :: incident declared'],'starts',['!|[[RS.MA]] :: lead and decide'],'steers',['[[RS.AN]] :: what happened?','[[RS.MI]] :: contain and eradicate','[[RS.CO]] :: who must know?'],'criteria met: [[RS.MA-05]]',['+|Recover: [[RC.RP-01]]']]},
+{at:'RESPOND|triage-and-severity',c:'Every step is stricter than the one before',t:'rows',r:[['[[Event]] :: anything observable: a login'],'has a negative consequence',['[[Adverse event]] :: 40 failed logins, a power failure'],'threatens CIA or breaks law or policy',['~|[[Incident]] :: starts [[your plan]]'],'severe disruption, loss or damage to others',['-|[[Significant incident]] :: starts the [[NIS2 clock]]']]},
+{at:'RESPOND|containment',c:'An attacker is inside. What do you do?',t:'tree',q:[['Encryption, deletion or exfiltration running now?','-|[[Contain now]]','no'],['OT or backups threatened, or a privileged account abused?','-|[[Contain now]]','no'],['No damage, scope unknown, you are unseen, and the business accepts the risk [[in writing]]?','~|[[Watch first]]','no']],end:'-|[[Contain now]]',note:'Isolate and leave the host [[running]]: switching it off wipes the [[memory]].'},
+{at:'RESPOND|evidence-and-forensics',c:'Order of volatility: what disappears first?',t:'flow',v:1,s:['-|[[Memory, processes, connections]]','-|[[Routing and ARP tables, logged-in users]]','~|[[Temporary files]]','~|[[Disk]]','+|[[Central log server]]','+|[[Backups and archives]]']},
+{at:'RESPOND|eradication-and-handover',c:'Which credentials do you reset first?',t:'flow',v:1,s:['[[Privileged accounts]] :: from a clean workstation','[[Service accounts]]','!|[[KRBTGT]], [[twice]] :: the previous password still works after one reset','[[Sessions and tokens]]','[[External access]] :: only with MFA and a time window','[[Ordinary users]] :: last, or the attacker steals the new passwords']},
+{at:'RESPOND|communication-and-reporting',c:'The clocks start at awareness',t:'line',p:['Start','[[24 h]]','[[72 h]]','[[1 month]] :: after the previous report'],sp:[[1,2,'~|NIS2 [[early warning]]'],[1,3,'~|NIS2 [[notification]]'],[3,4,'~|NIS2 [[final report]]'],[1,3,'-|GDPR: to the [[GBA]]']],note:'NIS2 goes to the [[CCB]]. High risk for people? Inform them [[without undue delay]] too.'},
+{at:'A7|3.',c:'My incident on 19 December (UTC)',t:'flow',v:1,s:['11:02:05 :: rule 100101: [[password guessing]]','-|11:02:50 :: rule 100102: [[RDP login works]]','11:04:08 :: rule 100111: [[jump host blocked by the firewall]]','!|11:05:36 :: [[SEV1 declared]]','11:11:04 :: isolation rule blocks, but the [[RDP session keeps running]]','+|11:21:14 :: [[19 firewall states killed]]: partner cut off','11:23:40 :: session [[signed off]]','+|11:35:35 :: partner removed in [[Tailscale]]'],nn:1,note:'Lesson: from declaration to cut-off took [[16 min]]; target under [[5 min]].'},
+{at:'RECOVER|bcp-drp',c:'BCP or DRP?',t:'rows',r:[['!|[[Business impact analysis]] :: what does an hour of downtime cost?'],'feeds both plans',['[[BCP]] :: keep [[the business]] going, on paper if needed. Owner: [[business]]','[[DRP]] :: rebuild [[the systems]]. Owner: [[IT]]']]},
+{at:['RECOVER|rto-rpo','A8|2.'],c:'RPO looks back, RTO looks forward (my FW01 test)',t:'line',p:['13:04 :: last [[export]]','13:20:06 :: [[loss]]','13:31:17 :: [[working again]]'],sp:[[1,2,'~|[[RPO]]: data lost, 16 min'],[2,3,'-|[[RTO]]: downtime, 11m 11s']],note:'A better RPO needs more [[frequent backups]]. A better RTO needs a [[rehearsed runbook]].'},
+{at:'RECOVER|backup-strategy',c:'The 3-2-1-1-0 backup rule',t:'grid',n:1,h:['','What','Why'],r:[['3','[[copies]]','one backup is a single point of failure'],['2','[[media]]','one platform can fail'],['1','[[off-site]]','fire, theft, whole site hit'],['+1','+|[[offline or immutable]]','attackers delete backups first'],['+0','+|[[errors: verified restores]]','a green job proves nothing']]},
+{at:'RECOVER|restore-testing',c:'Ransomware recovery has an order',t:'flow',v:1,s:['Know [[how they got in]]','[[Rebuild trust]] in [[identity]]','[[Rebuild]] rather than restore, where you can','Stolen data [[stays stolen]] :: NIS2 and GDPR clocks keep running']},
+{at:'A8|3.',c:'My restore order',t:'flow',v:1,nn:1,s:['!|Step 0 :: are the backups from [[before the attacker]]?','G0 [[Foundation]] :: network, AD, backup01. RTO 8 h','G1 [[Production]] :: scada01, PLC. RTO 12 h','G2 [[Core data]] :: [[db01]] before [[erp01]]. RTO 48 h','G3 [[Sales]] :: RTO 5 days','G4 [[Office]] :: RTO 5 days','G5 [[jump01]] :: rebuilt with [[MFA]], not restored. RTO 10 days']}
+];
+// Diagrams for the study tools. Source: .claude/diagrams (run inject.py after a change). [[word]] = can be covered.
+const DG=(()=>{
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const x=s=>e(s).replace(/\[\[(.+?)\]\]/g,'<span class="k">$1</span>').replace(/`([^`]+)`/g,'<code>$1</code>');
+const TN={'+':'good','-':'bad','~':'mid','!':'key'};
+const tone=s=>{const m=/^([+\-~!])\|/.exec(s);return m?[TN[m[1]],s.slice(2)]:['',s]};
+const cell=(s,c)=>{const[t,v]=tone(s),[a,...b]=v.split(' :: ');return`<div class="${c} ${t}">${b.length?`<b>${x(a)}</b>${x(b.join(' '))}`:x(a)}</div>`};
+const T={
+ flow:d=>`<ol class="fw ${d.s.length<5&&!d.v?'h':''}">${d.s.map((s,i)=>{const[t,v]=tone(s),[a,...b]=v.split(' :: ');return`<li class="${t}"><b>${d.nn?'':`<i>${i+1}.</i> `}${x(a)}</b>${x(b.join(' '))}</li>`}).join('')}</ol>${d.loop?`<p class="lp">↻ ${x(d.loop)}</p>`:''}`,
+ seq:d=>{const n=d.a.length;return`<div class="sq" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${d.a.map((_,i)=>`<div class="ll" style="left:${(i+.5)*100/n}%"></div>`).join('')}${d.a.map((a,i)=>`<div class="ac" style="grid-column:${i+1};grid-row:1">${x(a)}</div>`).join('')}${d.m.map(([f,t,s,bad],i)=>{const l=Math.min(f,t),h=Math.max(f,t),w=h-l+1;return`<div class="ms ${t>f?'r':'l'}${bad?' ev':''}" style="grid-column:${l+1}/${h+2};grid-row:${i+2}"><span class="tx"><i>${i+1}.</i> ${x(s)}</span><div class="ar" style="margin-left:${50/w}%;margin-right:${50/w}%"></div></div>`}).join('')}</div>`},
+ grid:d=>{const n=d.r[0].length;return`<div class="gr ${d.n?'n':''}" style="grid-template-columns:${d.w||`${d.n?'minmax(30px,max-content)':'minmax(0,1fr)'} repeat(${n-1},minmax(0,${d.n?1:1.5}fr))`}">${d.h?d.h.map(h=>`<div class="hd">${x(h)}</div>`).join(''):''}${d.r.map(r=>r.map((c,i)=>i?cell(c,'').replace(/^(<div[^>]*>)/,`$1${d.h&&d.h[i]&&!d.n?`<span class="lb">${e(d.h[i])}: </span>`:''}`):`<div class="rh">${x(c)}</div>`).join('')).join('')}</div>`},
+ rows:d=>d.r.map(r=>typeof r==='string'?`<div class="cn">${x(r)}</div>`:`<div class="rw">${r.map(c=>cell(c,'bx')).join('')}</div>`).join(''),
+ tree:d=>`<div class="tr">${d.q.map(([q,yes,no],i)=>`<div>${cell(q,'bx')}${cell(yes,'bx ex')}</div>${no?`<p>${x(no)}</p>`:''}`).join('')}${d.end?cell(d.end,'bx'):''}</div>`,
+ line:d=>`<div class="ln" style="grid-template-columns:repeat(${d.p.length},minmax(0,1fr))">${d.sp.map(([f,t,s])=>{const[c,v]=tone(s);return`<div class="sp ${c}" style="grid-column:${f}/${t}">${x(v)}</div>`}).join('')}${d.p.map((p,i)=>{const[a,...b]=p.split(' :: ');return`<div class="pt" style="grid-column:${i+1};grid-row:${d.sp.length+1}"><b>${x(a)}</b>${x(b.join(' '))}</div>`}).join('')}</div>`
+};
+const html=d=>`<figure class="dgx"><figcaption><span>${e(d.c)}</span><button type="button" aria-pressed="false">Cover</button></figcaption>${T[d.t](d)}${d.note?`<p class="nt">${x(d.note)}</p>`:''}</figure>`;
+const btn=(k,c,show)=>{k.classList.toggle(c,!show);if(show){['tabindex','role','aria-label'].forEach(a=>k.removeAttribute(a))}else{k.tabIndex=0;k.setAttribute('role','button');k.setAttribute('aria-label','Hidden. Press to show')}};
+function cover(f,on){f.querySelectorAll('.k').forEach(k=>btn(k,'off',!on));const b=f.querySelector('figcaption button');b.setAttribute('aria-pressed',on);b.textContent=on?'Show all':'Cover'}
+// covers the text blocks below the headings, and all diagrams
+function recall(blocks,figs,on){blocks.forEach(k=>btn(k,'cv',!on));figs.forEach(f=>cover(f,on))}
+const open=ev=>{const k=ev.target.closest?.('.k.off,.cv');if(!k)return false;btn(k,k.classList.contains('cv')?'cv':'off',true);return true};
+document.addEventListener('click',ev=>{if(open(ev))return ev.preventDefault();const b=ev.target.closest?.('.dgx figcaption button');if(b)cover(b.closest('.dgx'),b.getAttribute('aria-pressed')!=='true')});
+document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&open(ev))ev.preventDefault()});
+const at=(k)=>(typeof DIAGRAMS==='undefined'?[]:DIAGRAMS).filter(d=>[].concat(d.at).includes(k)).map(html).join('');
+const bar=n=>`<div class="dgbar"><button type="button" aria-pressed="false" data-recall>Test me: cover the notes</button><span style="color:var(--dm);font-size:15px">Say each part out loud before you uncover it.</span></div>`;
+return{at,bar,recall}})();
+/*END-DG-JS*/
+</script>
 <script>
 "use strict";
 /* ---------- helpers ---------- */
@@ -349,7 +479,13 @@ function renderStudy() {
         <button class="btn primary" type="button" id="s-exam">Mock exam on this topic</button>
       </div>
     </div>
-    <div class="md">${mdToHtml(t.md)}</div>`;
+    ${DG.bar()}<div class="md">${mdToHtml(t.md)}</div>`;
+  const md = $(".md", r), blocks = [...md.children].filter(x => !/^(H\d|HR)$/.test(x.tagName));
+  [...md.querySelectorAll("h2")].forEach(h => { // diagrams go right under the heading they belong to
+    const key = (h.textContent.match(/^(\d\.|[a-z0-9-]+)/) || [""])[0], figs = DG.at(t.id + "|" + key);
+    if (figs) h.insertAdjacentHTML("afterend", figs);
+  });
+  $("[data-recall]", r).onclick = e => { const b = e.currentTarget, on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); b.textContent = on ? "Show all notes" : "Test me: cover the notes"; DG.recall(blocks, md.querySelectorAll(".dgx"), on); };
   $("#s-cards").onclick = () => { cardFilter.topic = t.id; lsSet("dcp.cf", cardFilter); go("cards"); };
   $("#s-exam").onclick = () => { examSetup.topics = [t.id]; lsSet("dcp.xs", examSetup); exam = null; go("exam"); };
 }

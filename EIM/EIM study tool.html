@@ -43,10 +43,112 @@ li{margin:5px 0}ul{padding-left:22px;margin:4px 0}
 table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}td:last-child,th:last-child{text-align:right;white-space:nowrap}
 input[type=date]{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 10px}
 @media(max-width:560px){.opt{flex-wrap:wrap}.opt>span:nth-child(2){flex:1 1 70%}.opt .mark{margin-left:calc(1.2em + 12px)}body{font-size:16px}header b{width:100%}.panel{padding:16px}.topic{grid-template-columns:28px 1fr}.topic .row{grid-column:2}}
+/*DG-CSS*/
+body{--dl:var(--line);--da:var(--ac);--do:var(--on);--ds:var(--soft);--dc:var(--card);--db:var(--bg);--dm:var(--mute);--dg:var(--ok);--dr:var(--no);--dw:#c98a12}
+.dgx{margin:14px 0 20px;padding:14px 16px;border:1px solid var(--dl);border-radius:10px;background:var(--dc);font-size:15px;line-height:1.4;container-type:inline-size}
+.dgx figcaption{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;font-weight:600;font-size:16px;margin-bottom:12px}
+.dgx figcaption button,.dgbar button{font:inherit;font-size:14px;font-weight:600;min-height:36px;padding:4px 12px;border:1px solid var(--da);border-radius:8px;background:none;color:var(--da);cursor:pointer;flex:none;white-space:nowrap}
+.dgx figcaption button[aria-pressed=true],.dgbar button[aria-pressed=true]{background:var(--da);color:var(--do)}
+.dgx .nt{margin:12px 0 0;color:var(--dm);font-size:14px}
+.dgx b{display:block}.dgx i{font-style:normal;font-weight:600;color:var(--da)}
+.dgx .bx,.dgx .fw>li,.dgx .gr>div{border:1px solid var(--dl);border-radius:7px;padding:7px 10px;background:var(--db);min-width:0;overflow-wrap:break-word}
+.dgx .good{background:color-mix(in srgb,var(--dg) 15%,var(--dc))!important;border-color:var(--dg)!important}
+.dgx .bad{background:color-mix(in srgb,var(--dr) 13%,var(--dc))!important;border-color:var(--dr)!important}
+.dgx .mid{background:color-mix(in srgb,var(--dw) 17%,var(--dc))!important;border-color:var(--dw)!important}
+.dgx .key{border-color:var(--da)!important;box-shadow:inset 0 0 0 1px var(--da)}
+.dgx .fw{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.dgx .fw>li{margin:0;position:relative}
+.dgx .fw>li+li::before{content:"\2193";position:absolute;left:14px;top:-24px;font-size:17px;color:var(--dm)}
+@container(min-width:560px){.dgx .fw.h{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:26px}.dgx .fw.h>li+li::before{content:"\2192";left:-22px;top:calc(50% - 12px)}}
+.dgx .lp{margin:8px 0 0;font-weight:600;color:var(--da)}
+.dgx .sq{display:grid;position:relative;row-gap:10px}
+.dgx .sq .ac{border:1px solid var(--da);border-radius:7px;background:var(--ds);padding:5px 4px;margin:0 4px;text-align:center;font-weight:600;font-size:14px;z-index:1;overflow-wrap:break-word;min-width:0}
+.dgx .sq .ll{position:absolute;top:0;bottom:0;border-left:2px dotted var(--dl)}
+.dgx .sq .ms{z-index:1;text-align:center;min-width:0}.dgx .sq .ms span.tx{background:var(--dc);padding:0 4px}
+.dgx .sq .ar{height:0;border-top:2px solid var(--dm);position:relative;margin-top:5px}
+.dgx .sq .ar::after{content:"";position:absolute;top:-6px;border:5px solid transparent}
+.dgx .sq .r .ar::after{right:-2px;border-left:9px solid var(--dm);border-right:0}.dgx .sq .l .ar::after{left:-2px;border-right:9px solid var(--dm);border-left:0}
+.dgx .sq .ev .ar{border-color:var(--dr)}.dgx .sq .ev.r .ar::after{border-left-color:var(--dr)}.dgx .sq .ev.l .ar::after{border-right-color:var(--dr)}
+.dgx .gr{display:grid;gap:5px}.dgx .gr>.hd{background:none;border-color:transparent;font-weight:600;color:var(--dm);align-self:end}.dgx .gr>.rh{background:none;border-color:transparent;font-weight:600;align-self:center;padding-left:0}
+.dgx .gr.n>div{text-align:center}
+.dgx .gr .lb{display:none}
+@container(max-width:480px){.dgx .gr:not(.n){grid-template-columns:1fr!important}.dgx .gr:not(.n)>.hd{display:none}.dgx .gr:not(.n)>.rh{margin-top:8px;padding-bottom:0}.dgx .gr:not(.n) .lb{display:inline;color:var(--dm)}.dgx .gr.n>div{padding:6px 2px;font-size:13px;overflow-wrap:normal}
+.dgx .sq .ac{font-size:12px;margin:0 2px;padding:5px 1px;overflow-wrap:normal}}
+.dgx .rw{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.dgx .rw .bx{text-align:center}
+.dgx .cn{text-align:center;padding:3px 0;color:var(--dm);font-size:14px}.dgx .cn::before{content:"\2193\00a0"}
+@container(max-width:480px){.dgx .rw:has(.bx:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}.dgx .rw .bx{padding:6px 2px}.dgx .rw:has(.bx:nth-child(3)) .bx{font-size:12px}}
+.dgx .tr{display:grid;gap:6px}.dgx .tr>div{display:grid;grid-template-columns:3fr 2fr;gap:28px;align-items:center}
+.dgx .tr>.bx{display:block}.dgx .tr .ex{position:relative}.dgx .tr .ex::before{content:"\2192";position:absolute;left:-22px;top:calc(50% - 12px);color:var(--dm);font-size:17px}
+.dgx .tr p{margin:0;padding-left:14px;color:var(--dm);font-weight:600}.dgx .tr p::before{content:"\2193\00a0"}
+.dgx .ln{display:grid;gap:6px 0}.dgx .ln .pt{border-top:3px solid var(--da);padding:8px 6px 0 0;position:relative;min-width:0}.dgx .ln .pt::before{content:"";position:absolute;left:0;top:-8px;width:13px;height:13px;border-radius:50%;background:var(--da)}
+.dgx .ln .sp{border-radius:6px;padding:4px 8px;text-align:center;border:1px solid}
+.dgx .k{border-bottom:2px solid color-mix(in srgb,var(--da) 45%,transparent)}
+.dgx .k.off{color:transparent!important;background:var(--ds);border-radius:4px;border-bottom:2px dashed var(--da);cursor:pointer;user-select:none}.dgx .k.off *{visibility:hidden}
+.k.off:focus-visible,.cv:focus-visible,.dgx button:focus-visible{outline:3px solid var(--da);outline-offset:2px}
+.cv{color:transparent!important;border-radius:8px;background:var(--ds)!important;cursor:pointer;position:relative;user-select:none;min-height:34px;max-height:84px;overflow:hidden!important;outline:1px dashed var(--da);list-style:none}.cv *{visibility:hidden}
+.cv::after{content:"Say it out loud first, then click to check";position:absolute;left:12px;top:6px;right:8px;color:var(--da);font:600 14px system-ui,sans-serif;visibility:visible;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dgbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 18px}
+.cv+.cv{margin-top:6px!important}
+.dgx :is(.good,.bad,.mid):has(.k.off){background:var(--db)!important;border-color:var(--dl)!important}
+@media print{.cv{max-height:none}.dgx button,.dgbar{display:none}.dgx{break-inside:avoid}.dgx .k.off,.cv{color:inherit!important}.dgx .k.off *,.cv *{visibility:visible}.cv::after{content:none}}
+/*END-DG-CSS*/
 </style></head><body>
 <header><div><b>EIM study tool</b><button class="quiet" data-go="home">Home</button><button class="quiet" data-go="notes">Notes</button></div></header>
 <main id="app"></main>
 <script>
+/*DG-JS*/
+const DIAGRAMS=[
+{at:'trust|Identity',c:'From a person to an account',t:'flow',s:['Identity :: only exists in a [[community]]','Registration :: creates the [[user]]','[[User]] :: the [[digital representation]] of an identity on one platform','Credential :: proves [[successful registration]]']},
+{at:'trust|Authentication',c:'Strong authentication: the secret never travels',t:'seq',a:['You','Server'],m:[[0,1,'I am Thomas'],[1,0,'A fresh [[challenge]]: random, a sequence or time'],[0,1,'[[Response]], computed with your key'],[1,0,'Checked: you are in']],note:'Weak authentication sends [[the credential itself]], in whatever format. Example: [[basic or form-based authentication]].'},
+{at:'aaa|AAA',c:'Which question does each A answer?',t:'flow',s:['[[Authentication]] :: Who are you?','[[Authorization]] :: What may you do?','[[Accounting]] :: What did you do? Runs [[during]] the session']},
+{at:'aaa|RADIUS',c:'RADIUS: who talks to whom?',t:'seq',a:['Your laptop','[[RADIUS client]]: switch, access point or VPN gateway','RADIUS server'],m:[[0,1,'Login'],[1,2,'[[Access-Request]], UDP [[1812]]'],[2,1,'[[Accept]], [[Reject]] or [[Challenge]]'],[1,0,'Access, or not'],[1,2,'Accounting, UDP [[1813]]']]},
+{at:'aaa|Blast-RADIUS (lab, CVE-2024-3596)',c:'Blast-RADIUS: a "no" becomes a "yes"',t:'seq',a:['RADIUS client','Attacker in the middle','RADIUS server'],m:[[0,2,'Access-Request (PAP, CHAP, MS-CHAP over [[UDP]])'],[2,1,'Access-[[Reject]]'],[1,0,'Forged Access-[[Accept]], made with an [[MD5 chosen-prefix collision]]',1]],note:'The attacker does not know the [[shared secret]]. Fix: [[Message-Authenticator]] on every packet; better: [[RadSec]] (TLS, TCP 2083).'},
+{at:'crypto|Keys',c:'Three families: how many keys?',t:'grid',h:['','Symmetric','Asymmetric','Hash'],r:[['Keys','[[1 shared key]]','[[public + private]]','[[no key]]'],['How','encrypt and decrypt with [[the same key]]','encrypt with [[public]], decrypt with [[private]]','fingerprint, no way back'],['Good examples','[[AES]]','RSA, elliptic curve','[[SHA-2, SHA-3]]'],['On the slide, but unsafe','-|RC4, 3DES','none','-|MD5']]},
+{at:'crypto|PKI and HSM',c:'How does a CA create trust?',t:'rows',r:[['!|CA :: signs with its [[private key]]'],'signs the relation',['Certificate :: [[identity]] + [[public key]]'],'is checked by',['Relying party :: needs an authentic copy of the CA\'s [[public key]]']],note:'An [[HSM]] is tamper-resistant hardware that stores the keys.'},
+{at:'adv|Attack',c:'The mutation loop',t:'flow',s:['Harmless-looking [[stub]] lands','It calls a public [[AI service]]','It gets [[fresh code]]','It runs that code [[in memory]]'],loop:'and again, with new code each time'},
+{at:'authz|TACACS+ vs RADIUS',c:'TACACS+ or RADIUS?',t:'grid',h:['','TACACS+','RADIUS'],r:[['Transport','TCP [[49]]','UDP [[1812 / 1813]]'],['Encrypts','[[the entire payload]]','[[only the password]]'],['AAA','[[separate functions]]','authentication + authorization [[combined]]'],['Use it for','[[managing network devices]]','[[Wi-Fi, VPN, many remote users]]']]},
+{at:'authz|RBAC and least privilege',c:'RBAC: what stands between a person and a resource?',t:'rows',r:[['Person'],'gets',['!|[[Role]] :: from the job function'],'is a set of',['[[Permissions]]'],'on a',['Resource']],note:'Google Cloud: a [[policy]] binds who gets which [[role]] on which resource.'},
+{at:'oauth|Code flow',c:'The OAuth flow for an app with a user',t:'seq',a:['User','Client (app)','Auth. server','Resource server'],m:[[1,2,'[[Authorization request]] with [[scopes]], through the browser'],[0,2,'Logs in and gives [[consent]]'],[2,1,'Authorization [[code]]'],[1,2,'Exchanges the [[code]]'],[2,1,'[[Access token]]'],[1,3,'Request + [[access token]]'],[3,1,'Checks token and [[scopes]], sends data']],note:'The password never reaches [[the app]]. [[PKCE]] protects a public client when the [[code]] is intercepted.'},
+{at:'oauth|Grant types',c:'Which grant type?',t:'tree',q:[['Only want a new access token, without logging in again?','+|[[Refresh token]]','no'],['No user, server to server?','+|[[Client credentials]]','there is a user'],['TV or IoT device without a browser?','+|[[Device code]]','no, a web or mobile app']],end:'+|[[Authorization code]]'},
+{at:'oauth|OIDC',c:'OAuth or OpenID Connect? 401 or 403?',t:'grid',h:['','OAuth 2.0','OpenID Connect'],r:[['Is about','[[authorization]]','[[authentication]], on top of OAuth'],['Question','What can this [[app]] do?','Who is this [[user]]?'],['Token','access token','[[id_token]], a signed JWT']],note:'401 = [[not authenticated]]. 403 = [[authenticated, but not allowed]].'},
+{at:'zt|Zero trust',c:'What happens to every request?',t:'flow',s:['Request :: from a user and a device','[[Verify explicitly]] :: identity and context, every time','[[Least privilege]] :: just in time, just enough','[[Assume breach]] :: segment and keep monitoring'],loop:'context changed? Check again'},
+{at:'zt|Risk',c:'Severity = likelihood x impact',t:'grid',n:1,h:['Likelihood','Low impact','Medium impact','High impact'],r:[['High','~|[[Medium]]','-|[[High]]','-|[[Critical]]'],['Medium','+|[[Low]]','~|[[Medium]]','-|[[High]]'],['Low','+|[[Note]]','+|[[Low]]','~|[[Medium]]']]},
+{at:'ims|Lifecycle',c:'Joiner, mover, leaver: what must happen?',t:'flow',s:['Joiner :: provision from the [[HR feed]]','Mover :: [[remove old entitlements]], or you get [[privilege creep]]','Leaver :: revoke [[immediately]]: IdP, local accounts, tokens, devices']},
+{at:'ims|Defender + Intune',c:'An infected laptop: which product does what?',t:'flow',s:['[[Defender for Endpoint]] :: detects the threat, shares device risk','[[Intune]] :: marks the device non-compliant, pushes the fix','[[Conditional Access]] :: blocks access','Healthy again :: access returns']},
+{at:'epp|Solutions',c:'EPP, EDR or XDR?',t:'flow',s:['[[EPP]] :: [[prevents]]: antivirus, firewall, device control, DLP','[[EDR]] :: [[finds what got past]] prevention, by behavior','[[XDR]] :: [[correlates]] endpoints, network, cloud and apps'],nn:1},
+{at:'epp|Access control models',c:'Who or what decides about access?',t:'grid',w:'minmax(0,1fr) minmax(0,2fr) minmax(0,2fr)',h:['','Decided by','Remember'],r:[['DAC','the [[resource owner]]','`chmod`; malware inherits your rights'],['MAC','[[system-wide policy]] and labels','users [[cannot override]] it'],['Role-based','your [[job function]]','static roles'],['Rule-based','if-then rules','[[first match]] wins, like a firewall'],['ABAC','[[attributes]] of user, resource, environment','flexible but complex'],['Capability','an unforgeable [[token]]','hangs on the [[user]]; an ACL hangs on the resource']]},
+{at:'mobile|5G',c:'What did 5G fix, and what is new?',t:'grid',h:['','4G','5G'],r:[['Your identity','-|IMSI in [[cleartext]] at first attach','+|SUPI encrypted into [[SUCI]]'],['Signaling','-|[[Diameter]], no native mutual authentication','+|[[HTTP/2 + TLS]] REST APIs'],['Main risk','IMSI-catchers, [[downgrade]] to 2G/3G','bigger [[API surface]], shared slices']]},
+{at:'iga|Kerberos',c:'Kerberos in five messages',t:'seq',a:['Client','KDC','Server'],m:[[0,1,'[[AS_REQ]]: name, and a timestamp encrypted with the [[password hash]]'],[1,0,'[[AS_REP]]: [[TGT]] (krbtgt key) + session key'],[0,1,'[[TGS_REQ]]: [[TGT]] + SPN + authenticator'],[1,0,'[[TGS_REP]]: [[service ticket]] (service account key)'],[0,2,'[[AP_REQ]]: [[service ticket]] + authenticator']],note:'Kerberos [[authenticates]]; the target service [[authorizes]].'},
+{at:'edr|Identity, zero trust and XDR',c:'From signal to action',t:'flow',s:['[[Detect]]','[[Link]] :: signals from several sources','[[Investigate]]','[[Contain]]']},
+{at:'edr|Wazuh (workshop)',c:'Wazuh: which port?',t:'rows',r:[['Agent :: on every endpoint'],'enrollment TCP [[1515]], then communication TCP [[1514]]',['!|Wazuh server :: same version as the agent, or [[newer]]']]}
+];
+// Diagrams for the study tools. Source: .claude/diagrams (run inject.py after a change). [[word]] = can be covered.
+const DG=(()=>{
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const x=s=>e(s).replace(/\[\[(.+?)\]\]/g,'<span class="k">$1</span>').replace(/`([^`]+)`/g,'<code>$1</code>');
+const TN={'+':'good','-':'bad','~':'mid','!':'key'};
+const tone=s=>{const m=/^([+\-~!])\|/.exec(s);return m?[TN[m[1]],s.slice(2)]:['',s]};
+const cell=(s,c)=>{const[t,v]=tone(s),[a,...b]=v.split(' :: ');return`<div class="${c} ${t}">${b.length?`<b>${x(a)}</b>${x(b.join(' '))}`:x(a)}</div>`};
+const T={
+ flow:d=>`<ol class="fw ${d.s.length<5&&!d.v?'h':''}">${d.s.map((s,i)=>{const[t,v]=tone(s),[a,...b]=v.split(' :: ');return`<li class="${t}"><b>${d.nn?'':`<i>${i+1}.</i> `}${x(a)}</b>${x(b.join(' '))}</li>`}).join('')}</ol>${d.loop?`<p class="lp">↻ ${x(d.loop)}</p>`:''}`,
+ seq:d=>{const n=d.a.length;return`<div class="sq" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${d.a.map((_,i)=>`<div class="ll" style="left:${(i+.5)*100/n}%"></div>`).join('')}${d.a.map((a,i)=>`<div class="ac" style="grid-column:${i+1};grid-row:1">${x(a)}</div>`).join('')}${d.m.map(([f,t,s,bad],i)=>{const l=Math.min(f,t),h=Math.max(f,t),w=h-l+1;return`<div class="ms ${t>f?'r':'l'}${bad?' ev':''}" style="grid-column:${l+1}/${h+2};grid-row:${i+2}"><span class="tx"><i>${i+1}.</i> ${x(s)}</span><div class="ar" style="margin-left:${50/w}%;margin-right:${50/w}%"></div></div>`}).join('')}</div>`},
+ grid:d=>{const n=d.r[0].length;return`<div class="gr ${d.n?'n':''}" style="grid-template-columns:${d.w||`${d.n?'minmax(30px,max-content)':'minmax(0,1fr)'} repeat(${n-1},minmax(0,${d.n?1:1.5}fr))`}">${d.h?d.h.map(h=>`<div class="hd">${x(h)}</div>`).join(''):''}${d.r.map(r=>r.map((c,i)=>i?cell(c,'').replace(/^(<div[^>]*>)/,`$1${d.h&&d.h[i]&&!d.n?`<span class="lb">${e(d.h[i])}: </span>`:''}`):`<div class="rh">${x(c)}</div>`).join('')).join('')}</div>`},
+ rows:d=>d.r.map(r=>typeof r==='string'?`<div class="cn">${x(r)}</div>`:`<div class="rw">${r.map(c=>cell(c,'bx')).join('')}</div>`).join(''),
+ tree:d=>`<div class="tr">${d.q.map(([q,yes,no],i)=>`<div>${cell(q,'bx')}${cell(yes,'bx ex')}</div>${no?`<p>${x(no)}</p>`:''}`).join('')}${d.end?cell(d.end,'bx'):''}</div>`,
+ line:d=>`<div class="ln" style="grid-template-columns:repeat(${d.p.length},minmax(0,1fr))">${d.sp.map(([f,t,s])=>{const[c,v]=tone(s);return`<div class="sp ${c}" style="grid-column:${f}/${t}">${x(v)}</div>`}).join('')}${d.p.map((p,i)=>{const[a,...b]=p.split(' :: ');return`<div class="pt" style="grid-column:${i+1};grid-row:${d.sp.length+1}"><b>${x(a)}</b>${x(b.join(' '))}</div>`}).join('')}</div>`
+};
+const html=d=>`<figure class="dgx"><figcaption><span>${e(d.c)}</span><button type="button" aria-pressed="false">Cover</button></figcaption>${T[d.t](d)}${d.note?`<p class="nt">${x(d.note)}</p>`:''}</figure>`;
+const btn=(k,c,show)=>{k.classList.toggle(c,!show);if(show){['tabindex','role','aria-label'].forEach(a=>k.removeAttribute(a))}else{k.tabIndex=0;k.setAttribute('role','button');k.setAttribute('aria-label','Hidden. Press to show')}};
+function cover(f,on){f.querySelectorAll('.k').forEach(k=>btn(k,'off',!on));const b=f.querySelector('figcaption button');b.setAttribute('aria-pressed',on);b.textContent=on?'Show all':'Cover'}
+// covers the text blocks below the headings, and all diagrams
+function recall(blocks,figs,on){blocks.forEach(k=>btn(k,'cv',!on));figs.forEach(f=>cover(f,on))}
+const open=ev=>{const k=ev.target.closest?.('.k.off,.cv');if(!k)return false;btn(k,k.classList.contains('cv')?'cv':'off',true);return true};
+document.addEventListener('click',ev=>{if(open(ev))return ev.preventDefault();const b=ev.target.closest?.('.dgx figcaption button');if(b)cover(b.closest('.dgx'),b.getAttribute('aria-pressed')!=='true')});
+document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&open(ev))ev.preventDefault()});
+const at=(k)=>(typeof DIAGRAMS==='undefined'?[]:DIAGRAMS).filter(d=>[].concat(d.at).includes(k)).map(html).join('');
+const bar=n=>`<div class="dgbar"><button type="button" aria-pressed="false" data-recall>Test me: cover the notes</button><span style="color:var(--dm);font-size:15px">Say each part out loud before you uncover it.</span></div>`;
+return{at,bar,recall}})();
+/*END-DG-JS*/
 const TOPICS=[
 {id:'trust',n:'1',title:'Trust, identity and authentication',notes:[
 ['Trust',['Trust is a firm belief in the reliability, truth or ability of someone or something. It is subjective and belongs to an interaction between individuals.','We judge trustworthiness on past experiences, experiences shared by others and trustworthy recommendations. To trust, we need assurance.','Trust is mutual (both ways) or unidirectional (one way). IAM facilitates mutual trust, for example between consumer and brand.','Organization trusts individual: risk assessment, security policy, need-to-know. User trusts machine: supplier reputation, testing, audit, certification.']],
@@ -339,8 +441,9 @@ function home(){
 // ---------- notes ----------
 function notes(id){
   leave();
-  show(`<h1>Notes</h1><p class="mute">Condensed from the slides and labs. Use Ctrl+F to search all topics.</p>${TOPICS.map(t=>`<section id="n-${t.id}"><h2>${t.n}. ${esc(t.title)}</h2>${t.notes.map(([h,l])=>`<h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}<p style="margin-top:12px"><button data-t="${t.id}">Practice this topic</button></p></section>`).join('')}`);
+  show(`<h1>Notes</h1><p class="mute">Condensed from the slides and labs. Use Ctrl+F to search all topics.</p>${DG.bar()}${TOPICS.map(t=>`<section id="n-${t.id}"><h2>${t.n}. ${esc(t.title)}</h2>${t.notes.map(([h,l])=>`<h3>${esc(h)}</h3>${DG.at(t.id+'|'+h)}<ul class="nl">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}<p style="margin-top:12px"><button data-t="${t.id}">Practice this topic</button></p></section>`).join('')}`);
   on('[data-t]',e=>practice(e.dataset.t));
+  on('[data-recall]',e=>{const c=e.getAttribute('aria-pressed')!=='true';e.setAttribute('aria-pressed',c);e.textContent=c?'Show all notes':'Test me: cover the notes';DG.recall(app.querySelectorAll('.nl'),app.querySelectorAll('.dgx'),c)});
   if(id)document.getElementById('n-'+id).scrollIntoView();
 }
 // ---------- sessions ----------
